@@ -708,5 +708,696 @@ Quy chuẩn bài viết LinkedIn chuẩn Viral:
     copyCount: 1640,
     likesCount: 610,
     isFeatured: true
+  },
+  {
+    id: 'uc-7',
+    slug: 'doi-soat-sao-ke-ngan-hang-va-hoa-don',
+    title: 'Đối Soát Sao Kê Ngân Hàng & Sổ Phụ Kế Toán Tự Động Bằng AI Prompt',
+    categoryId: 'cat-1',
+    categorySlug: 'ke-toan-tai-chinh',
+    summary: 'Phát hiện nhanh các khoản chênh lệch, mã giao dịch không khớp và phân loại tự động thu - chi từ dữ liệu sao kê ngân hàng thô chỉ trong 60 giây.',
+    targetTool: 'Claude',
+    difficulty: 'Trung cấp',
+    estimatedTime: '3 phút',
+    tags: ['Sao kê ngân hàng', 'Kế toán', 'Đối soát', 'Dòng tiền', 'Hóa đơn'],
+    benefits: [
+      'Không còn cảnh căng mắt dò từng dòng giữa sổ kế toán và bảng sao kê ngân hàng',
+      'Tự động lọc các giao dịch trùng lặp, sót hóa đơn hoặc sai lệch số tiền',
+      'Phân loại dòng tiền vào các mục Thu bán hàng, Chi phí vận hành, Thuế chuẩn xác'
+    ],
+    workflow: [
+      {
+        stepNumber: 1,
+        title: 'Xuất dữ liệu sao kê & Sổ kế toán',
+        description: 'Tải file sao kê từ Internet Banking (dạng CSV hoặc copy text bảng giao dịch).',
+        proTip: 'Chỉ cần copy 3 cột chính: Ngày GD, Số tiền (Thu/Chi), Nội dung chuyển khoản.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Tùy biến quy tắc đối soát',
+        description: 'Nhập thông tin ngân hàng và các quy tắc đặc thù của doanh nghiệp vào form bên dưới.',
+        proTip: 'Chọn Claude 3.5 Sonnet nếu dữ liệu của bạn dài hơn 200 dòng giao dịch.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Nhận bảng đối chiếu sai lệch',
+        description: 'AI sẽ trả về danh sách các khoản khớp 100% và bảng riêng cho các khoản nghi vấn cần kế toán kiểm tra lại.',
+        proTip: 'Lưu bảng đối soát vào báo cáo tài chính hàng tháng để phục vụ quyết toán thuế.'
+      }
+    ],
+    promptTemplate: {
+      templateText: `Bạn là Kế toán trưởng kiêm Chuyên gia Kiểm toán Tài chính nội bộ. Tôi cần bạn thực hiện đối soát dữ liệu sao kê ngân hàng với sổ quỹ kế toán:
+
+- Ngân hàng phát sinh: {bank_name}
+- Định dạng dữ liệu đầu vào: {data_format}
+- Quy tắc phân loại thu/chi: {classification_rules}
+- Xử lý các khoản chênh lệch / không rõ nguồn gốc: {discrepancy_action}
+
+Dữ liệu sao kê thô cần đối soát:
+--- BẮT ĐẦU DỮ LIỆU ---
+{raw_transactions}
+--- KẾT THÚC DỮ LIỆU ---
+
+Nhiệm vụ của bạn:
+1. Lập BẢNG TỔNG HỢP THU - CHI: Tổng số tiền Thu vào, Tổng số tiền Chi ra, Số dư đầu kỳ và Số dư cuối kỳ.
+2. BẢNG PHÂN LOẠI CHI PHÍ: Gom nhóm các giao dịch vào các danh mục (Tiền thuê nhà, Điện nước, Lương thưởng, Tiếp khách, Thanh toán NCC...).
+3. BẢNG CẢNH BÁO NGUY CƠ (Bắt buộc): Liệt kê các giao dịch không có mã hóa đơn, nội dung chuyển khoản mập mờ hoặc số tiền tròn bất thường cần kiểm tra lại chứng từ gốc.`,
+      variables: [
+        {
+          id: 'bank_name',
+          label: 'Ngân hàng phát sinh giao dịch',
+          type: 'select',
+          defaultValue: 'Vietcombank',
+          options: [
+            { label: 'Vietcombank', value: 'Vietcombank' },
+            { label: 'Techcombank', value: 'Techcombank' },
+            { label: 'MB Bank', value: 'MB Bank' },
+            { label: 'ACB / VPBank / Khác', value: 'Ngân hàng thương mại Việt Nam' }
+          ]
+        },
+        {
+          id: 'data_format',
+          label: 'Định dạng dữ liệu',
+          type: 'text',
+          defaultValue: 'Dữ liệu dạng bảng copy trực tiếp từ Internet Banking',
+          placeholder: 'Ví dụ: CSV xuất từ ngân hàng'
+        },
+        {
+          id: 'classification_rules',
+          label: 'Quy tắc phân loại doanh thu/chi phí',
+          type: 'text',
+          defaultValue: 'Nội dung có chữ "TT HĐ" là thanh toán hóa đơn khách, "Lương" là chi phí nhân sự, còn lại gom vào CP quản lý',
+          placeholder: 'Mô tả từ khóa để nhận diện'
+        },
+        {
+          id: 'discrepancy_action',
+          label: 'Cách xử lý khoản bất thường',
+          type: 'select',
+          defaultValue: 'Đánh dấu đỏ [CẦN KIỂM TRA] và nêu rõ lý do nghi vấn',
+          options: [
+            { label: 'Đánh dấu [CẦN KIỂM TRA] kèm lý do', value: 'Đánh dấu đỏ [CẦN KIỂM TRA] và nêu rõ lý do nghi vấn' },
+            { label: 'Tách riêng thành bảng danh sách treo', value: 'Tách riêng thành bảng các khoản treo chờ đối soát bổ sung' }
+          ]
+        },
+        {
+          id: 'raw_transactions',
+          label: 'Dán dữ liệu sao kê thô vào đây',
+          type: 'textarea',
+          defaultValue: `25/11/2026 | +25.000.000 | CTCP Hoa Mai TT HD 0012
+26/11/2026 | -3.500.000 | Chi tien an trua tiep khach
+26/11/2026 | -18.200.000 | Thanh toan tien thue van phong Thang 11
+27/11/2026 | +12.000.000 | Nguyen Van B chuyen tien
+27/11/2026 | -500.000 | Phi duy tri tai khoan va phi SMS`,
+          placeholder: 'Dán các dòng sao kê vào đây...'
+        }
+      ],
+      sampleOutput: `### BẢNG TỔNG HỢP DÒNG TIỀN:\n- Tổng tiền thu: 37.000.000 VNĐ\n- Tổng tiền chi: 22.200.000 VNĐ...`
+    },
+    beforeAfter: {
+      context: 'Đối soát 200 giao dịch cuối tháng',
+      before: 'In ra 10 trang giấy, dùng bút dạ quang gạch từng dòng mất 2 ngày làm việc, dễ đau mắt và bỏ sót.',
+      after: 'Dán toàn bộ vào prompt Claude, 45 giây sau có ngay bảng phân loại kèm danh sách các khoản thiếu hóa đơn.'
+    },
+    commonMistakes: [
+      'Copy thiếu cột Ngày tháng hoặc dấu âm/dương thể hiện Thu hoặc Chi.',
+      'Dữ liệu sao kê bị mất định dạng phân cách hàng nghìn.'
+    ],
+    copyCount: 1150,
+    likesCount: 470,
+    isFeatured: true
+  },
+  {
+    id: 'uc-8',
+    slug: 'xay-dung-lo-trinh-onboarding-nhan-su-moi-30-ngay',
+    title: 'Xây Dựng Kế Hoạch Hội Nhập (Onboarding Plan) 30 Ngày Cho Nhân Viên Mới',
+    categoryId: 'cat-2',
+    categorySlug: 'nhan-su-tuyen-dung',
+    summary: 'Thiết kế hành trình hội nhập bài bản từ ngày đầu tiên đến hết tháng thử việc, giúp tân binh hòa nhập văn hóa, nắm bắt việc nhanh và giảm 70% tỷ lệ nghỉ việc sớm.',
+    targetTool: 'ChatGPT',
+    difficulty: 'Cơ bản',
+    estimatedTime: '3 phút',
+    tags: ['Onboarding', 'Nhân sự', 'Hội nhập', 'Đào tạo', 'Thử việc'],
+    benefits: [
+      'Nhân viên mới cảm thấy được chào đón và có định hướng rõ ràng từ ngày đầu',
+      'Người hướng dẫn (Mentor) có sẵn checklist không sợ quên bàn giao tài khoản/công cụ',
+      'Định lượng rõ ràng tiêu chuẩn đánh giá đạt hay không đạt sau 30 ngày thử việc'
+    ],
+    workflow: [
+      {
+        stepNumber: 1,
+        title: 'Xác định vị trí và người hướng dẫn',
+        description: 'Ghi rõ chức danh nhân viên mới, phòng ban và ai sẽ là Buddy/Mentor kèm cặp.',
+        proTip: 'Cử một đồng nghiệp cùng cấp làm Buddy giúp nhân sự mới đỡ ngại khi hỏi việc.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Tùy biến mục tiêu 30 ngày trong form',
+        description: 'Điền các phần mềm nội bộ công ty và mục tiêu quan trọng cần tân binh hoàn thành.',
+        proTip: 'Tuần đầu tiên nên tập trung 80% vào làm quen văn hóa và quy trình, 20% vào làm việc.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Gửi kế hoạch trước ngày đi làm (Day 0)',
+        description: 'Gửi email chào mừng kèm kế hoạch này cho nhân viên mới trước ngày đầu tiên nhận việc.',
+        proTip: 'In sẵn bản checklist để trên bàn làm việc cùng quà chào đón (Welcome kit).'
+      }
+    ],
+    promptTemplate: {
+      templateText: `Bạn là Giám đốc Nhân sự & Trải nghiệm nhân viên (Head of HR & People Experience). Hãy thiết kế Kế hoạch Hội nhập (Onboarding Journey) 30 ngày chi tiết cho nhân sự mới:
+
+- Vị trí nhân sự mới: {new_hire_role}
+- Phòng ban / Nhóm: {team_department}
+- Cấp bậc: {seniority_level}
+- Người hướng dẫn trực tiếp (Mentor/Buddy): {mentor_name}
+- Các công cụ / Phần mềm nội bộ cần cấp quyền: {software_tools}
+- Mục tiêu then chốt cần nghiệm thu sau 30 ngày: {month1_deliverables}
+
+Yêu cầu xuất ra định dạng chi tiết:
+1. GIAI ĐOẠN 1: TUẦN 1 (HÒA NHẬP & QUY TRÌNH)
+   - Ngày 1 (First Day): Các hoạt động làm quen, ăn trưa cùng team, cấp quyền công cụ.
+   - Ngày 2 đến Ngày 5: Đọc tài liệu sản phẩm, tìm hiểu văn hóa công ty, cuộc họp 1-on-1 đầu tiên.
+2. GIAI ĐOẠN 2: TUẦN 2 & 3 (BẮT TAY LÀM VIỆC CÓ HƯỚNG DẪN)
+   - Nhận nhiệm vụ thử nghiệm đầu tiên (Small Win Project) để tạo sự tự tin.
+   - Lịch kiểm tra tiến độ định kỳ (Check-in meeting).
+3. GIAI ĐOẠN 3: TUẦN 4 (TỰ CHỦ & ĐÁNH GIÁ THÁNG ĐẦU)
+   - Hoàn thành báo cáo đánh giá 30 ngày (30-day Review).
+   - Bản khảo sát trải nghiệm của nhân sự mới đối với công ty.`,
+      variables: [
+        {
+          id: 'new_hire_role',
+          label: 'Vị trí nhân viên mới',
+          type: 'text',
+          defaultValue: 'Chuyên viên Phát triển Đối tác (B2B Partnership)',
+          placeholder: 'Ví dụ: Kế toán viên, UI/UX Designer'
+        },
+        {
+          id: 'team_department',
+          label: 'Phòng ban làm việc',
+          type: 'text',
+          defaultValue: 'Phòng Kinh doanh & Mở rộng Thị trường',
+          placeholder: 'Ví dụ: Phòng Marketing'
+        },
+        {
+          id: 'seniority_level',
+          label: 'Cấp bậc nhân sự',
+          type: 'select',
+          defaultValue: 'Chuyên viên (Middle)',
+          options: [
+            { label: 'Thực tập sinh / Junior mới ra trường', value: 'Junior / Intern' },
+            { label: 'Chuyên viên có kinh nghiệm (Middle)', value: 'Middle' },
+            { label: 'Quản lý / Trưởng nhóm (Leader / Manager)', value: 'Senior / Lead' }
+          ]
+        },
+        {
+          id: 'mentor_name',
+          label: 'Người hướng dẫn kèm cặp',
+          type: 'text',
+          defaultValue: 'Chị Mai Lan (Senior BD Lead)',
+          placeholder: 'Tên và chức danh người hướng dẫn'
+        },
+        {
+          id: 'software_tools',
+          label: 'Công cụ nội bộ cần cấp quyền',
+          type: 'text',
+          defaultValue: 'Slack, Email công ty, CRM HubSpot, Google Workspace, Notion',
+          placeholder: 'Danh sách phần mềm'
+        },
+        {
+          id: 'month1_deliverables',
+          label: 'Mục tiêu nghiệm thu sau 30 ngày',
+          type: 'textarea',
+          defaultValue: 'Hiểu rõ mô hình sản phẩm, tự thực hiện thành thạo 5 cuộc gọi chào đối tác và xây dựng danh sách 50 khách hàng tiềm năng mới.',
+          placeholder: 'Mục tiêu công việc tháng đầu'
+        }
+      ],
+      sampleOutput: `### KẾ HOẠCH HỘI NHẬP 30 NGÀY - VỊ TRÍ CHUYÊN VIÊN BD\nTuần 1: Ngày 1 - Chào mừng & Cấp tài khoản...`
+    },
+    beforeAfter: {
+      context: 'Quy trình đón nhân viên mới đi làm',
+      before: 'Tân binh đến công ty ngồi chơi xơi nước cả ngày vì IT chưa cấp tài khoản, sếp bận không ai giao việc, cảm thấy hụt hẫng muốn nghỉ việc.',
+      after: 'Lộ trình 30 ngày rõ ràng từng ngày, có Buddy ăn trưa cùng, nắm việc thần tốc và đạt KPI thử việc xuất sắc.'
+    },
+    commonMistakes: [
+      'Giao bài toán quá khó ngay tuần đầu khiến nhân viên mới bị sốc áp lực.',
+      'Không có các buổi họp 1-on-1 định kỳ để lắng nghe khó khăn của người mới.'
+    ],
+    copyCount: 820,
+    likesCount: 340,
+    isFeatured: false
+  },
+  {
+    id: 'uc-9',
+    slug: 'len-kich-ban-video-ngan-tiktok-reels-chuyen-doi-cao',
+    title: 'Lên Kịch Bản Video Ngắn (TikTok / Reels / Shorts) 60 Giây Bán Hàng & Giáo Dục',
+    categoryId: 'cat-3',
+    categorySlug: 'marketing-truyen-thong',
+    summary: 'Công thức kịch bản video ngắn chuẩn viral: 3 giây đầu giữ chân (Hook), 45 giây thân bài truyền tải giá trị thực chiến và 10 giây chốt đơn/kêu gọi hành động (CTA).',
+    targetTool: 'ChatGPT',
+    difficulty: 'Cơ bản',
+    estimatedTime: '2 phút',
+    tags: ['TikTok', 'Reels', 'Shorts', 'Video Script', 'Content Marketing'],
+    benefits: [
+      'Nắm trọn tâm lý 3 giây đầu tiên giúp giảm tỷ lệ người xem lướt qua',
+      'Chia sẵn từng khung hình: Lời thoại (Voiceover), Hành động (Visual) và Hiệu ứng âm thanh (SFX)',
+      'Sản xuất 10 kịch bản video chỉ trong vòng 30 phút'
+    ],
+    workflow: [
+      {
+        stepNumber: 1,
+        title: 'Chọn thông điệp duy nhất cho video',
+        description: 'Mỗi video ngắn 60 giây chỉ nên giải quyết 1 vấn đề đau đầu duy nhất của khách hàng.',
+        proTip: 'Đừng cố nhồi nhét 5 tính năng sản phẩm vào 1 video 60 giây.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Tùy biến phong cách trong form',
+        description: 'Chọn định dạng: Hướng dẫn mẹo vặt, Kể chuyện tình huống, hay Đập tan định kiến sai lầm.',
+        proTip: 'Hook mở đầu dạng "Nếu bạn đang... thì dừng lại ngay" luôn giữ chân người xem tốt nhất.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Bấm máy quay và dựng video',
+        description: 'Dựa vào cột Visual để quay các góc cận và chèn phụ đề lớn bắt mắt.',
+        proTip: 'Luôn bật phụ đề tự động (Captions) vì 70% người dùng xem video khi tắt tiếng.'
+      }
+    ],
+    promptTemplate: {
+      templateText: `Bạn là Chuyên gia Sáng tạo Nội dung triệu view trên TikTok & Instagram Reels. Hãy viết kịch bản video ngắn chi tiết cho chủ đề sau:
+
+- Sản phẩm / Dịch vụ / Chủ đề: {product_topic}
+- Đối tượng người xem mục tiêu: {target_audience}
+- Nỗi đau / Vấn đề video sẽ giải quyết: {customer_pain}
+- Phong cách thể hiện: {video_style}
+- Lời kêu gọi hành động (CTA) ở cuối video: {call_to_action}
+
+Hãy viết kịch bản dưới dạng BẢNG 3 CỘT chi tiết từng giây (Thời lượng tổng cộng: 45 - 60 giây):
+| Phân cảnh & Thời lượng | Hình ảnh & Góc quay (Visual / Action) | Lời thoại & Âm thanh (Audio / Voiceover / SFX) |
+Quy chuẩn bắt buộc:
+1. Giây 0 - 3 (HOOK): Câu mở đầu gây sốc hoặc chỉ mặt gọi tên đúng nỗi đau của người xem, kích thích dừng ngón tay lại.
+2. Giây 4 - 45 (GIÁ TRỊ / GIẢI PHÁP): 3 bước giải quyết nhanh gọn, dễ hiểu, chứng minh giải pháp hiệu quả.
+3. Giây 46 - 60 (CTA): Kêu gọi bình luận, lưu video hoặc bấm vào link sinh động, tự nhiên không gượng ép.`,
+      variables: [
+        {
+          id: 'product_topic',
+          label: 'Sản phẩm hoặc chủ đề video',
+          type: 'text',
+          defaultValue: 'Khóa học làm chủ Excel & AI tự động hóa báo cáo',
+          placeholder: 'Ví dụ: Phần mềm quản lý bán hàng, Kem dưỡng da'
+        },
+        {
+          id: 'target_audience',
+          label: 'Đối tượng người xem',
+          type: 'text',
+          defaultValue: 'Dân văn phòng, kế toán và sinh viên mới đi làm hay phải làm báo cáo đêm',
+          placeholder: 'Ai là người xem video này?'
+        },
+        {
+          id: 'customer_pain',
+          label: 'Nỗi đau hoặc vấn đề cần giải quyết',
+          type: 'textarea',
+          defaultValue: 'Ngồi tăng ca đến 9h tối chỉ để gõ thủ công từng hóa đơn vào Excel vì không biết dùng hàm tra cứu tự động.',
+          placeholder: 'Mô tả vấn đề khiến khách hàng bức xúc'
+        },
+        {
+          id: 'video_style',
+          label: 'Phong cách thể hiện',
+          type: 'select',
+          defaultValue: 'Chỉ mặt điểm tên (Phản biện thực tế) + Hướng dẫn cầm tay chỉ việc',
+          options: [
+            { label: 'Phản biện thực tế + Mẹo thực chiến', value: 'Chỉ mặt điểm tên (Phản biện thực tế) + Hướng dẫn cầm tay chỉ việc' },
+            { label: 'Kịch tính / Hài hước công sở', value: 'Tiểu phẩm hài hước ngắn nơi công sở, có tình huống éo le' },
+            { label: 'Chuyên gia chia sẻ kiến thức điềm đạm', value: 'Phong thái chuyên gia tài chính điềm đạm, tin cậy' }
+          ]
+        },
+        {
+          id: 'call_to_action',
+          label: 'Lời kêu gọi hành động cuối video',
+          type: 'text',
+          defaultValue: 'Bình luận chữ "EXCEL" bên dưới để mình gửi tặng trọn bộ 50 câu prompt tự động hóa',
+          placeholder: 'Kêu gọi bình luận, lưu video...'
+        }
+      ],
+      sampleOutput: `| Giây 0-3 | Cận cảnh gương mặt mệt mỏi trước màn hình Excel tối om | "Dừng ngay việc gõ tay từng dòng Excel lại nếu bạn không muốn tăng ca đến 9h tối!" |...`
+    },
+    beforeAfter: {
+      context: 'Sản xuất video quảng bá sản phẩm',
+      before: 'Quay video nói đều đều giới thiệu tính năng công ty suốt 2 phút, tỷ lệ giữ chân rơi rụng 90% sau 5 giây đầu.',
+      after: 'Kịch bản có hook bùng nổ, bảng phân cảnh chi tiết giúp quay dựng chỉ mất 15 phút, video đạt 100.000 lượt xem tự nhiên.'
+    },
+    commonMistakes: [
+      'Mở đầu bằng lời chào rườm rà "Xin chào các bạn mình là..." khiến người xem lướt qua ngay lập tức.',
+      'Không ghi chú rõ góc quay khiến video bị đơn điệu một góc tĩnh.'
+    ],
+    copyCount: 1490,
+    likesCount: 580,
+    isFeatured: true
+  },
+  {
+    id: 'uc-10',
+    slug: 'kich-ban-xu-ly-tu-choi-gia-cao-khi-chot-sale',
+    title: 'Kịch Bản Xử Lý Lời Từ Chối "Bên Em Giá Cao Quá" Của Khách Hàng B2B & B2C',
+    categoryId: 'cat-4',
+    categorySlug: 'kinh-doanh-ban-hang',
+    summary: 'Chuyển hóa tình huống bị chê đắt thành cơ hội chốt deal: Chuyển hướng từ so sánh chi phí mua sang bài toán lợi ích hoàn vốn (ROI) và giá trị lâu dài.',
+    targetTool: 'Claude',
+    difficulty: 'Trung cấp',
+    estimatedTime: '3 phút',
+    tags: ['Sales', 'Xử lý từ chối', 'Bán hàng B2B', 'Đàm phán', 'Chốt sale'],
+    benefits: [
+      'Không bị cuốn vào bẫy giảm giá làm tụt biên lợi nhuận của công ty',
+      'Có sẵn 3 kịch bản phản hồi theo từng tính cách khách hàng (Logic, Thực dụng, Cảm xúc)',
+      'Giữ vững phong thái chuyên gia tư vấn thay vì người bán hàng nài nỉ'
+    ],
+    workflow: [
+      {
+        stepNumber: 1,
+        title: 'Đồng cảm và làm rõ lý do',
+        description: 'Đừng vội thanh minh. Hãy đồng cảm: "Em hiểu chi phí là yếu tố rất quan trọng với anh/chị".',
+        proTip: 'Hỏi ngược lại 1 câu: "Anh/chị đang so sánh giá bên em với bên nào, hay so với ngân sách dự kiến ban đầu?".'
+      },
+      {
+        stepNumber: 2,
+        title: 'Tùy biến câu chuyện giá trị trong form',
+        description: 'Điền các chi phí ẩn nếu khách mua phải hàng rẻ kém chất lượng.',
+        proTip: 'Chi phí sửa chữa sai lầm luôn đắt gấp 5 lần chi phí mua giải pháp chuẩn ngay từ đầu.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Gửi kịch bản hoặc gọi điện chốt',
+        description: 'Áp dụng kịch bản đàm phán từng bước để hướng khách đến gói dùng thử hoặc chia nhỏ thanh toán.',
+        proTip: 'Tặng thêm giá trị dịch vụ (bảo hành, đào tạo) thay vì giảm trực tiếp tiền mặt.'
+      }
+    ],
+    promptTemplate: {
+      templateText: `Bạn là Bậc thầy Đào tạo Bán hàng B2B hàng đầu thế giới (Top Sales Coach). Tôi đang gặp tình huống khách hàng phản hồi từ chối vì chê giá cao:
+
+- Sản phẩm / Dịch vụ tôi đang chào bán: {product_offering}
+- Mức giá chào bán: {quoted_price}
+- Phản hồi từ chối chính xác của khách hàng: "{customer_objection}"
+- Điểm vượt trội độc nhất (USP) của tôi so với các đối thủ giá rẻ: {unique_value}
+- Thiệt hại / Chi phí ẩn nếu khách hàng chọn giải pháp giá rẻ kém chất lượng: {hidden_risks}
+
+Hãy xây dựng giúp tôi 03 PHƯƠNG ÁN XỬ LÝ TỪ CHỐI THỰC CHIẾN:
+1. PHƯƠNG ÁN 1: BÀI TOÁN HOÀN VỐN (ROI FRAMEWORK) - Chứng minh số tiền tiết kiệm được lớn hơn nhiều số tiền đầu tư ban đầu.
+2. PHƯƠNG ÁN 2: BÓC TÁCH CHI PHÍ ẨN (TOTAL COST OF OWNERSHIP) - Chỉ ra vì sao mua rẻ ban đầu lại thành đắt đỏ về lâu dài.
+3. PHƯƠNG ÁN 3: ĐỒNG HÀNH & CHIA NHỎ RỦI RO - Đề xuất phương án thanh toán theo giai đoạn hoặc cam kết bảo hành hoàn tiền.
+Kèm kịch bản hội thoại mẫu (từng câu nói đối đáp cụ thể) để tôi có thể học thuộc hoặc gửi qua email/Zalo.`,
+      variables: [
+        {
+          id: 'product_offering',
+          label: 'Sản phẩm / Dịch vụ đang bán',
+          type: 'text',
+          defaultValue: 'Gói phần mềm ERP quản lý kho & bán hàng đa kênh cho doanh nghiệp vừa và nhỏ',
+          placeholder: 'Ví dụ: Dịch vụ làm website, Khóa học ngoại ngữ'
+        },
+        {
+          id: 'quoted_price',
+          label: 'Mức giá chào bán',
+          type: 'text',
+          defaultValue: '35 triệu VNĐ/năm (đối thủ ngoài thị trường bán khoảng 15-20 triệu)',
+          placeholder: 'Giá của bạn và giá đối thủ'
+        },
+        {
+          id: 'customer_objection',
+          label: 'Câu nói từ chối của khách',
+          type: 'text',
+          defaultValue: 'Bên em báo giá cao gấp đôi bên X, ngân sách bên anh đợt này không duyệt được mức này đâu.',
+          placeholder: 'Câu khách hàng vừa nhắn hoặc nói'
+        },
+        {
+          id: 'unique_value',
+          label: 'Điểm vượt trội độc nhất (USP)',
+          type: 'textarea',
+          defaultValue: 'Hệ thống tự động đồng bộ tồn kho thời gian thực với Shopee/TikTok Shop, cam kết tỷ lệ sai lệch kho dưới 0.1%, có đội kỹ thuật hỗ trợ trực tiếp 24/7.',
+          placeholder: 'Điểm mạnh nhất của bạn'
+        },
+        {
+          id: 'hidden_risks',
+          label: 'Rủi ro nếu khách mua gói giá rẻ',
+          type: 'textarea',
+          defaultValue: 'Các gói rẻ hay bị nghẽn mạng lúc chạy Flash Sale, sót đơn hàng, sai tồn kho dẫn đến bị sàn TMĐT phạt hàng chục triệu tiền vi phạm giao trễ.',
+          placeholder: 'Thiệt hại khách có thể gánh chịu'
+        }
+      ],
+      sampleOutput: `### PHƯƠNG ÁN 1: BÀI TOÁN ROI\n"Dạ em hoàn toàn hiểu anh đang cân nhắc về con số 35 triệu so với 20 triệu của bên X. Nhưng cho em hỏi thăm, trong đợt Sale vừa rồi, bên mình có từng bị phạt đơn hủy do lệch kho không ạ?..."`
+    },
+    beforeAfter: {
+      context: 'Xử lý khi khách chê giá đắt',
+      before: 'Cuống cuồng xin sếp giảm giá 20% -> Khách vẫn không mua vì nghĩ ban đầu mình hét giá khống.',
+      after: 'Bình tĩnh chứng minh bài toán rủi ro lệch kho đắt hơn nhiều lần -> Khách gật đầu ký hợp đồng 35 triệu vì thấy yên tâm tuyệt đối.'
+    },
+    commonMistakes: [
+      'Chê bai đối thủ cạnh tranh gay gắt làm khách hàng cảm thấy phản cảm.',
+      'Hỏi dồn dập "Thế anh trả được bao nhiêu?" khiến vị thế thương hiệu bị giảm sút.'
+    ],
+    copyCount: 1320,
+    likesCount: 510,
+    isFeatured: true
+  },
+  {
+    id: 'uc-11',
+    slug: 'ra-soat-dieu-khoan-rui-ro-hop-dong-thuong-mai',
+    title: 'Rà Soát Điểm Mù & Điều Khoản Rủi Ro Trong Hợp Đồng Kinh Tế / Dịch Vụ',
+    categoryId: 'cat-5',
+    categorySlug: 'hanh-chinh-van-phong',
+    summary: 'Phát hiện ngay các bẫy điều khoản bất lợi về phạt vi phạm, kỳ hạn thanh toán trói buộc, thẩm quyền tòa án và điều khoản đơn phương hủy hợp đồng trước khi đặt bút ký.',
+    targetTool: 'Claude',
+    difficulty: 'Nâng cao',
+    estimatedTime: '4 phút',
+    tags: ['Hợp đồng', 'Pháp lý', 'Rà soát rủi ro', 'Hành chính', 'Luật thương mại'],
+    benefits: [
+      'Bảo vệ quyền lợi doanh nghiệp trước các điều khoản "cài cắm" khéo léo của đối tác',
+      'Đề xuất sẵn câu từ thay thế (Drafting Alternative Clauses) chuẩn mực pháp lý',
+      'Tiết kiệm chi phí thuê luật sư sơ bộ cho các hợp đồng thương mại thường nhật'
+    ],
+    workflow: [
+      {
+        stepNumber: 1,
+        title: 'Xác định vị thế của bạn trong hợp đồng',
+        description: 'Bạn là Bên A (Người trả tiền / Bên mua) hay Bên B (Người cung cấp dịch vụ / Bên bán)?',
+        proTip: 'Vị thế khác nhau thì góc nhìn rủi ro sẽ hoàn toàn đảo ngược nhau.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Tùy biến các điều khoản lo ngại vào form',
+        description: 'Dán đoạn văn bản hợp đồng đối tác gửi sang vào khung dữ liệu.',
+        proTip: 'Đặc biệt lưu ý Điều khoản Phạt vi phạm & Bồi thường thiệt hại (không được vượt quá 8% theo Luật Thương mại).'
+      },
+      {
+        stepNumber: 3,
+        title: 'Copy đề xuất sửa đổi gửi lại đối tác',
+        description: 'Dùng văn bản điều chỉnh do AI soạn để đàm phán vòng 2 với đối tác.',
+        proTip: 'Đánh dấu Track Changes trong file Word để đối tác dễ dàng theo dõi lý do sửa.'
+      }
+    ],
+    promptTemplate: {
+      templateText: `Bạn là Chuyên gia Cố vấn Pháp chế Doanh nghiệp & Luật sư Thương mại cấp cao. Hãy rà soát toàn diện dự thảo hợp đồng sau đây:
+
+- Loại hợp đồng: {contract_type}
+- Vị thế của công ty tôi: {my_party_role}
+- Mối quan ngại lớn nhất của tôi: {primary_concern}
+- Luật áp dụng điều chỉnh: {governing_law}
+
+Nội dung hợp đồng cần rà soát:
+--- BẮT ĐẦU VĂN BẢN HỢP ĐỒNG ---
+{contract_text}
+--- KẾT THÚC VĂN BẢN HỢP ĐỒNG ---
+
+Nhiệm vụ kiểm định pháp lý của bạn:
+1. BẢNG PHÂN TÍCH RỦI RO (Risk Matrix): Liệt kê các điều khoản có mức độ rủi ro CAO / TRUNG BÌNH đối với công ty tôi (chỉ rõ tên điều khoản và phân tích cặn kẽ vì sao nó bất lợi).
+2. PHÁT HIỆN ĐIỀU KHOẢN TRÁI PHÁP LUẬT (nếu có): So sánh với Luật Thương mại và Bộ luật Dân sự hiện hành (ví dụ: mức trần phạt vi phạm 8%, bồi thường thiệt hại thực tế).
+3. ĐỀ XUẤT PHƯƠNG ÁN SỬA ĐỔI CỤ THỂ (Rewording): Viết lại câu từ thay thế chuẩn xác từng câu chữ, vừa bảo vệ công ty tôi vừa giữ được tính thiện chí hợp tác.`,
+      variables: [
+        {
+          id: 'contract_type',
+          label: 'Loại hợp đồng',
+          type: 'text',
+          defaultValue: 'Hợp đồng cung cấp dịch vụ Marketing và Phát triển phần mềm',
+          placeholder: 'Ví dụ: Hợp đồng mua bán hàng hóa, Hợp đồng thuê mặt bằng'
+        },
+        {
+          id: 'my_party_role',
+          label: 'Vị thế của công ty bạn',
+          type: 'select',
+          defaultValue: 'Bên B (Bên cung cấp dịch vụ / Bên nhận tiền)',
+          options: [
+            { label: 'Bên B (Bên cung cấp dịch vụ / Bán hàng)', value: 'Bên B (Bên cung cấp dịch vụ / Bên nhận tiền)' },
+            { label: 'Bên A (Bên thuê dịch vụ / Mua hàng / Trả tiền)', value: 'Bên A (Bên thuê dịch vụ / Mua hàng / Trả tiền)' }
+          ]
+        },
+        {
+          id: 'primary_concern',
+          label: 'Mối quan ngại lớn nhất của bạn',
+          type: 'textarea',
+          defaultValue: 'Sợ khách hàng trì hoãn nghiệm thu vô thời hạn để không trả đợt tiền cuối, và điều khoản phạt 1%/ngày quá hạn là quá nặng.',
+          placeholder: 'Điều bạn lo lắng nhất'
+        },
+        {
+          id: 'governing_law',
+          label: 'Hệ thống luật áp dụng',
+          type: 'text',
+          defaultValue: 'Pháp luật Nước Cộng hòa Xã hội Chủ nghĩa Việt Nam',
+          placeholder: 'Luật Việt Nam'
+        },
+        {
+          id: 'contract_text',
+          label: 'Đoạn văn bản hợp đồng cần kiểm tra',
+          type: 'textarea',
+          defaultValue: `Điều 6: Nghiệm thu và Thanh toán
+6.1. Bên B bàn giao sản phẩm. Bên A có quyền kiểm tra và chỉ ký biên bản nghiệm thu khi Bên A thấy hoàn toàn hài lòng.
+6.2. Nếu Bên B chậm tiến độ dù chỉ 1 ngày, Bên B chịu phạt vi phạm 20% tổng giá trị hợp đồng và bồi thường toàn bộ thiệt hại phát sinh.
+6.3. Bên A có quyền đơn phương chấm dứt hợp đồng bất kỳ lúc nào mà không cần báo trước và không phải bồi thường bất kỳ chi phí nào cho Bên B.`,
+          placeholder: 'Dán các điều khoản cần rà soát vào đây...'
+        }
+      ],
+      sampleOutput: `### PHÂN TÍCH RỦI RO PHÁP LÝ:\n- Điều 6.1 (Rủi ro RẤT CAO): Cụm từ "thấy hoàn toàn hài lòng" mang tính chủ quan cảm tính...\n- Điều 6.2 (TRÁI LUẬT): Phạt 20% vi phạm Điều 301 Luật Thương mại (tối đa 8%)...`
+    },
+    beforeAfter: {
+      context: 'Ký hợp đồng dịch vụ 200 triệu với đối tác lớn',
+      before: 'Chủ quan đặt bút ký ngay không đọc kỹ, 3 tháng sau đối tác vịn vào điều khoản phạt 20% trừ sạch tiền lời.',
+      after: 'Dùng prompt Claude bóc tách 3 điểm bẫy trái luật, sửa lại điều khoản nghiệm thu tự động sau 7 ngày, bảo toàn 100% dòng tiền.'
+    },
+    commonMistakes: [
+      'Chỉ đọc số tiền và hạn thanh toán mà bỏ qua các điều khoản phạt vi phạm ở cuối hợp đồng.',
+      'Dùng từ ngữ chỉnh sửa quá gay gắt khiến phòng pháp chế của đối tác từ chối đàm phán.'
+    ],
+    copyCount: 1750,
+    likesCount: 710,
+    isFeatured: true
+  },
+  {
+    id: 'uc-12',
+    slug: 'tu-dong-viet-email-xin-nghi-phep-va-ban-giao-cong-viec',
+    title: 'Soạn Email Xin Nghỉ Phép & Bàn Giao Công Việc Chuyên Nghiệp Không Lo Sếp Khó',
+    categoryId: 'cat-5',
+    categorySlug: 'hanh-chinh-van-phong',
+    summary: 'Mẫu thư xin nghỉ phép (nghỉ ốm, việc gia đình, phép năm) chuẩn phong thái văn phòng, có phương án phân công người trực thay rõ ràng giúp Sếp duyệt ngay trong một nốt nhạc.',
+    targetTool: 'ChatGPT',
+    difficulty: 'Cơ bản',
+    estimatedTime: '2 phút',
+    tags: ['Nghỉ phép', 'Email', 'Bàn giao việc', 'Hành chính', 'Công sở'],
+    benefits: [
+      'Thể hiện tinh thần trách nhiệm cao, không để công việc chung bị gián đoạn',
+      'Đầy đủ thông tin: Lý do, thời gian nghỉ, người hỗ trợ thay thế và kênh liên lạc khẩn cấp',
+      'Giúp Sếp an tâm tuyệt đối khi duyệt đơn nghỉ phép của bạn'
+    ],
+    workflow: [
+      {
+        stepNumber: 1,
+        title: 'Thỏa thuận trước với đồng nghiệp hỗ trợ',
+        description: 'Nhờ một đồng nghiệp thân cận hỗ trợ xử lý các đầu việc khẩn cấp trong những ngày bạn vắng mặt.',
+        proTip: 'Hứa sẽ hỗ trợ lại đồng nghiệp khi họ có dịp nghỉ phép tương tự.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Tùy biến lý do và thời gian trong form',
+        description: 'Điền chính xác ngày bắt đầu, ngày đi làm lại và kênh liên lạc khẩn cấp.',
+        proTip: 'Nếu là việc cá nhân tế nhị, chỉ cần ghi "giải quyết việc gia đình cá nhân", không cần kể chi tiết.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Gửi email cho Sếp và CC các bên liên quan',
+        description: 'Gửi trước tối thiểu 3-5 ngày đối với nghỉ phép năm, hoặc gửi sáng sớm nếu nghỉ ốm đột xuất.',
+        proTip: 'Bật tính năng Tự động trả lời thư (Out of Office Auto-reply) trên Outlook/Gmail.'
+      }
+    ],
+    promptTemplate: {
+      templateText: `Bạn là Chuyên gia Giao tiếp Công sở & Văn hóa Doanh nghiệp. Hãy soạn giúp tôi bức email xin nghỉ phép gửi cấp trên và các đồng nghiệp liên quan:
+
+- Người nhận chính (To): {manager_name} ({manager_title})
+- Người được CC (Đồng nghiệp hỗ trợ): {backup_colleague}
+- Thời gian xin nghỉ: {leave_duration} (từ ngày {start_date} đến hết ngày {end_date})
+- Lý do xin nghỉ: {leave_reason}
+- Phương án bàn giao công việc cụ thể: {handover_plan}
+- Kênh liên lạc trong trường hợp có việc khẩn cấp: {emergency_contact}
+
+Yêu cầu bức email:
+1. Tiêu đề email (Subject Line) rõ ràng, chuẩn mực theo quy tắc: [Đơn xin nghỉ phép] - Họ và tên - Vị trí - Thời gian.
+2. Lời mở đầu lịch sự, thông báo thời gian nghỉ rõ ràng.
+3. Kế hoạch bàn giao đầu việc mạch lạc: Ai làm gì, tài liệu lưu ở đâu.
+4. Lời cảm ơn chân thành và cam kết kiểm tra email khi cần thiết.`,
+      variables: [
+        {
+          id: 'manager_name',
+          label: 'Tên Sếp / Người quản lý trực tiếp',
+          type: 'text',
+          defaultValue: 'Anh Hoàng Nam - Trưởng phòng Vận hành',
+          placeholder: 'Ví dụ: Chị Lan Anh'
+        },
+        {
+          id: 'manager_title',
+          label: 'Chức danh quản lý',
+          type: 'text',
+          defaultValue: 'Trưởng phòng',
+          placeholder: 'Ví dụ: Giám đốc bộ phận'
+        },
+        {
+          id: 'backup_colleague',
+          label: 'Đồng nghiệp nhận bàn giao công việc',
+          type: 'text',
+          defaultValue: 'Bạn Minh Phương (Chuyên viên cùng team)',
+          placeholder: 'Tên đồng nghiệp hỗ trợ'
+        },
+        {
+          id: 'leave_duration',
+          label: 'Số ngày xin nghỉ',
+          type: 'text',
+          defaultValue: '03 ngày làm việc',
+          placeholder: 'Ví dụ: 2 ngày, 1 tuần'
+        },
+        {
+          id: 'start_date',
+          label: 'Ngày bắt đầu nghỉ',
+          type: 'text',
+          defaultValue: 'Thứ Năm (03/12/2026)',
+          placeholder: 'Ngày bắt đầu'
+        },
+        {
+          id: 'end_date',
+          label: 'Ngày kết thúc nghỉ',
+          type: 'text',
+          defaultValue: 'Hết Thứ Sáu (04/12/2026), đi làm lại vào Thứ Hai (07/12/2026)',
+          placeholder: 'Ngày đi làm lại'
+        },
+        {
+          id: 'leave_reason',
+          label: 'Lý do xin nghỉ',
+          type: 'select',
+          defaultValue: 'Nghỉ phép năm định kỳ để tái tạo năng lượng',
+          options: [
+            { label: 'Nghỉ phép năm định kỳ', value: 'Nghỉ phép năm định kỳ cùng gia đình' },
+            { label: 'Nghỉ ốm / Khám sức khỏe', value: 'Nghỉ ốm theo chỉ định của bác sĩ' },
+            { label: 'Giải quyết việc riêng gia đình', value: 'Giải quyết một số công việc quan trọng của gia đình' }
+          ]
+        },
+        {
+          id: 'handover_plan',
+          label: 'Kế hoạch bàn giao công việc',
+          type: 'textarea',
+          defaultValue: 'Báo cáo tuần đã hoàn thành và gửi Sếp hôm qua. Các email hỗ trợ khách hàng khẩn cấp bạn Minh Phương sẽ trực thay. Các file tài liệu đều đã lưu trên Google Drive chung của phòng.',
+          placeholder: 'Tóm tắt công việc đã thu xếp'
+        },
+        {
+          id: 'emergency_contact',
+          label: 'Kênh liên lạc khẩn cấp',
+          type: 'text',
+          defaultValue: 'Số điện thoại cá nhân / Zalo: 0987.xxx.xxx (Em luôn mở chuông đối với các việc phát sinh khẩn cấp)',
+          placeholder: 'Số điện thoại hoặc Zalo'
+        }
+      ],
+      sampleOutput: `Tiêu đề: [Đơn xin nghỉ phép] - Nguyễn Văn A - Chuyên viên Vận hành (03/12 - 04/12/2026)...`
+    },
+    beforeAfter: {
+      context: 'Xin nghỉ phép 3 ngày',
+      before: 'Nhắn 1 câu cộc lốc trên Zalo "Sếp ơi mai em nghỉ nhé" -> Sếp khó chịu, đánh giá thiếu chuyên nghiệp và không an tâm.',
+      after: 'Email bài bản có người trực thay và số điện thoại khẩn cấp -> Sếp bấm "Approved, chúc em nghỉ ngơi vui vẻ" ngay sau 5 phút.'
+    },
+    commonMistakes: [
+      'Không báo trước đủ sớm làm cả phòng bị động xoay xở.',
+      'Nghỉ phép mà tắt máy hoàn toàn không để lại số liên lạc trong tình huống khẩn cấp.'
+    ],
+    copyCount: 1910,
+    likesCount: 780,
+    isFeatured: true
   }
 ];
