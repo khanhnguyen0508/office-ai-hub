@@ -21,6 +21,22 @@ interface ChatMessage {
   timestamp: string;
 }
 
+function formatMessageText(text: string) {
+  const parts = text.split(/(\*\*.*?\*\*|\*.*?\*|`.*?`)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={i} className="font-bold text-slate-900">{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('*') && part.endsWith('*')) {
+      return <em key={i} className="italic text-emerald-800">{part.slice(1, -1)}</em>;
+    }
+    if (part.startsWith('`') && part.endsWith('`')) {
+      return <code key={i} className="px-1.5 py-0.5 bg-slate-100 text-emerald-700 rounded text-[11px] font-mono font-semibold">{part.slice(1, -1)}</code>;
+    }
+    return part;
+  });
+}
+
 const FAQ_DATABASE: { keywords: string[]; question: string; answer: string }[] = [
   {
     keywords: ['dynamic prompt builder', 'prompt builder', 'điền biến số', 'biến số', 'tùy biến prompt'],
@@ -201,7 +217,7 @@ export function HelperChatbox() {
                       : 'bg-white text-slate-800 border border-slate-200/80 rounded-bl-xs shadow-2xs'
                   }`}
                 >
-                  {msg.text}
+                  {formatMessageText(msg.text)}
                 </div>
               </div>
             ))}
