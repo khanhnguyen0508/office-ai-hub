@@ -1,29 +1,30 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { Link, usePathname } from '@/i18n/routing';
 import { useBookmarks } from '@/lib/storage/bookmarkStore';
-import { 
-  Sparkles, 
-  Bookmark, 
-  Compass, 
-  LayoutGrid, 
-  Search,
+import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
+import {
+  Sparkles,
+  Bookmark,
+  Compass,
+  LayoutGrid,
   Menu,
   X,
-  Zap
+  Zap,
 } from 'lucide-react';
 
 export function Navbar() {
   const pathname = usePathname();
+  const t = useTranslations('Navbar');
   const { count, isLoaded } = useBookmarks();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { href: '/', label: 'Trang chủ', icon: Compass },
-    { href: '/solutions', label: 'Tất cả giải pháp', icon: LayoutGrid },
-    { href: '/library', label: 'Kho yêu thích', icon: Bookmark, badge: isLoaded ? count : 0 },
+    { href: '/', label: t('home'), icon: Compass },
+    { href: '/solutions', label: t('solutions'), icon: LayoutGrid },
+    { href: '/library', label: t('library'), icon: Bookmark, badge: isLoaded ? count : 0 },
   ];
 
   return (
@@ -40,7 +41,7 @@ export function Navbar() {
                 OfficeAI Hub
               </span>
               <span className="hidden sm:inline-block ml-2 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-emerald-100/80 text-emerald-800 rounded-full">
-                Thực chiến
+                {t('badge')}
               </span>
             </div>
           </Link>
@@ -72,23 +73,27 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* CTA Right Button */}
-          <div className="hidden sm:flex items-center gap-3">
+          {/* CTA Right Button + Language Switcher */}
+          <div className="hidden sm:flex items-center gap-2.5">
+            <LanguageSwitcher compact />
             <Link
               href="/solutions"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm hover:shadow-md hover:shadow-emerald-500/20 transition-all active:scale-[0.98]"
             >
               <Zap className="w-4 h-4" />
-              Khám phá giải pháp
+              {t('ctaDesktop')}
             </Link>
           </div>
 
           {/* Mobile Menu Toggle Button */}
           <div className="flex md:hidden items-center gap-2">
+            <div className="sm:hidden">
+              <LanguageSwitcher compact />
+            </div>
             <Link
               href="/library"
               className="p-2 text-slate-600 hover:text-emerald-600 relative"
-              aria-label="Kho yêu thích"
+              aria-label={t('library')}
             >
               <Bookmark className="w-5 h-5" />
               {isLoaded && count > 0 && (
@@ -100,7 +105,7 @@ export function Navbar() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100"
-              aria-label="Menu"
+              aria-label={t('openMenu')}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -144,7 +149,7 @@ export function Navbar() {
               className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 text-white"
             >
               <Zap className="w-4 h-4" />
-              Khám phá giải pháp ngay
+              {t('ctaMobile')}
             </Link>
           </div>
         </div>

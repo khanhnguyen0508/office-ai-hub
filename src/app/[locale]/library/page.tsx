@@ -1,33 +1,34 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import Link from 'next/link';
+import { useLocale, useTranslations } from 'next-intl';
+import { Link, Locale } from '@/i18n/routing';
 import { useBookmarks } from '@/lib/storage/bookmarkStore';
-import { USE_CASES } from '@/data/useCases';
+import { getLocalizedUseCases } from '@/data/getLocalizedData';
 import { SolutionCard } from '@/components/solutions/SolutionCard';
 import { copyToClipboard } from '@/lib/utils';
-import { 
-  Bookmark, 
-  Search, 
-  Trash2, 
-  Copy, 
-  Check, 
-  Sparkles, 
-  ArrowRight,
-  BookOpen
+import {
+  Bookmark,
+  Search,
+  Trash2,
+  Copy,
+  Check,
+  Sparkles,
 } from 'lucide-react';
 
 export default function LibraryPage() {
+  const locale = useLocale() as Locale;
+  const t = useTranslations('Library');
   const { bookmarks, isLoaded, toggle } = useBookmarks();
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedAll, setCopiedAll] = useState(false);
 
-  // Filter bookmarked use cases
-  const savedCases = useMemo(() => {
-    return USE_CASES.filter((item) => bookmarks.includes(item.id));
-  }, [bookmarks]);
+  const localizedUseCases = useMemo(() => getLocalizedUseCases(locale), [locale]);
 
-  // Search within saved cases
+  const savedCases = useMemo(() => {
+    return localizedUseCases.filter((item) => bookmarks.includes(item.id));
+  }, [localizedUseCases, bookmarks]);
+
   const filteredSavedCases = useMemo(() => {
     if (!searchQuery.trim()) return savedCases;
     const q = searchQuery.toLowerCase();
@@ -35,7 +36,7 @@ export default function LibraryPage() {
       (item) =>
         item.title.toLowerCase().includes(q) ||
         item.summary.toLowerCase().includes(q) ||
-        item.tags.some((t) => t.toLowerCase().includes(q))
+        item.tags.some((tag) => tag.toLowerCase().includes(q))
     );
   }, [savedCases, searchQuery]);
 
@@ -56,7 +57,7 @@ export default function LibraryPage() {
   };
 
   const handleClearAll = () => {
-    if (confirm('Bạn có chắc chắn muốn xóa toàn bộ danh sách giải pháp đã lưu?')) {
+    if (confirm(t('clearConfirm'))) {
       savedCases.forEach((c) => toggle(c.id));
     }
   };
@@ -68,13 +69,13 @@ export default function LibraryPage() {
         <div>
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">
             <Bookmark className="w-4 h-4 fill-emerald-600 text-emerald-600" />
-            Không gian lưu trữ cá nhân
+            {t('eyebrow')}
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Kho Giải Pháp & Prompt Đã Lưu
+            {t('title')}
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Nơi tập hợp các công thức và quy trình làm việc thường dùng của bạn
+            {t('subtitle')}
           </p>
         </div>
 
@@ -90,11 +91,11 @@ export default function LibraryPage() {
             >
               {copiedAll ? (
                 <>
-                  <Check className="w-4 h-4" /> Đã sao chép tất cả prompt!
+                  <Check className="w-4 h-4" /> {t('copiedAll')}
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4 text-slate-400" /> Xuất toàn bộ Prompt
+                  <Copy className="w-4 h-4 text-slate-400" /> {t('exportAll')}
                 </>
               )}
             </button>
@@ -102,7 +103,7 @@ export default function LibraryPage() {
             <button
               onClick={handleClearAll}
               className="p-2 text-slate-400 hover:text-rose-600 rounded-xl hover:bg-rose-50 transition-colors"
-              title="Xóa tất cả"
+              title={t('clearAllTitle')}
             >
               <Trash2 className="w-4 h-4" />
             </button>
@@ -113,40 +114,37 @@ export default function LibraryPage() {
       {/* Main Content */}
       {!isLoaded ? (
         <div className="py-16 text-center text-sm text-slate-400">
-          Đang tải kho lưu trữ...
+          {t('loading')}
         </div>
       ) : savedCases.length === 0 ? (
-        /* Empty State */
         <div className="p-12 sm:p-16 text-center bg-white rounded-3xl border border-slate-200/80 space-y-4 max-w-2xl mx-auto shadow-xs">
           <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto shadow-inner">
             <Bookmark className="w-8 h-8" />
           </div>
           <h3 className="font-extrabold text-xl text-slate-900">
-            Bạn chưa lưu giải pháp nào
+            {t('emptyTitle')}
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
-            Khi duyệt các tình huống văn phòng, hãy bấm vào biểu tượng Bookmark để lưu lại những prompt tâm đắc và truy cập nhanh bất cứ lúc nào.
+            {t('emptyDesc')}
           </p>
           <div className="pt-2">
             <Link
               href="/solutions"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold shadow-xs transition-all active:scale-95"
             >
-              <Sparkles className="w-4 h-4" /> Khám phá thư viện giải pháp
+              <Sparkles className="w-4 h-4" /> {t('emptyCta')}
             </Link>
           </div>
         </div>
       ) : (
-        /* Has Saved Items */
         <div className="space-y-6">
-          {/* Search in Saved */}
           <div className="relative max-w-md">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm kiếm trong danh sách đã lưu..."
+              placeholder={t('searchPlaceholder')}
               className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-slate-800"
             />
           </div>
