@@ -1,0 +1,174 @@
+{
+  "Metadata": {
+    "title": "OfficeAI Hub - Practical AI Handbook & Toolkit for Office Professionals",
+    "description": "100% office-focused practical AI handbook and toolkit: Excel formulas, payment reminder emails, meeting minutes, and executive presentation decks.",
+    "keywords": "Office AI, AI Prompts, Excel AI Formulas, Office Automation, Dynamic Prompt Builder"
+  },
+  "Navbar": {
+    "badge": "Practical",
+    "home": "Home",
+    "solutions": "All Solutions",
+    "library": "Saved Library",
+    "ctaDesktop": "Explore Solutions",
+    "ctaMobile": "Explore All Solutions",
+    "openMenu": "Menu",
+    "languageLabel": "Language"
+  },
+  "Footer": {
+    "description": "A 100% practical AI handbook and toolkit dedicated to office productivity, helping professionals automate repetitive tasks and 3x their daily output.",
+    "popularDepts": "Popular Departments",
+    "supportedTools": "Supported AI Tools",
+    "personalLibrary": "Personal Saved Library",
+    "copyright": "© 2026 OfficeAI Hub. Built to empower modern office professionals.",
+    "madeWithPrefix": "Crafted for office professionals with",
+    "madeWithSuffix": "and AI"
+  },
+  "Hero": {
+    "badge": "Practical AI Handbook for Modern Professionals",
+    "titlePrefix": "Apply AI to Office Work",
+    "titleHighlight": "Accurately & Effortlessly",
+    "subtitle": "Solve time-consuming tasks like Excel formulas, client emails, reports, and slide decks in 30 seconds with our Dynamic Prompt Builder.",
+    "searchPlaceholder": "Which task is slowing you down? (e.g. Excel, Payment reminder, Slides...)",
+    "searchButton": "Find Solutions",
+    "quickSuggestions": "Quick search:",
+    "pills": {
+      "excel": "Excel Formulas",
+      "debtEmail": "Payment Reminder",
+      "meetingNotes": "Meeting Notes",
+      "slides": "Pitch Slides",
+      "hrJd": "Job Description",
+      "linkedin": "LinkedIn Post"
+    },
+    "trust": {
+      "builderTitle": "Dynamic Prompt Builder",
+      "builderDesc": "Fill variables to assemble prompts instantly",
+      "timeTitle": "Save 80% of Your Time",
+      "timeDesc": "Apply immediately without learning theory",
+      "focusTitle": "100% Office-Focused",
+      "focusDesc": "Battle-tested in real business workflows"
+    }
+  },
+  "Home": {
+    "featuredTag": "Most Popular",
+    "featuredTitle": "Top Office Use Cases",
+    "featuredSubtitle": "The most common real-world tasks office professionals copy and apply every day",
+    "viewAll": "View all solutions",
+    "deptBadge": "Explore by Department",
+    "deptTitle": "Solve Real Pain Points for Every Role",
+    "deptSubtitle": "Whether you work in Finance, HR, Marketing, or Sales, ready-to-use AI workflows await",
+    "solutionCount": "{count} solutions",
+    "howItWorksTag": "30-Second Workflow",
+    "howItWorksTitle": "How OfficeAI Hub Saves You Hours",
+    "howItWorksSubtitle": "Skip the complex prompt theory—just 3 simple steps to get work done",
+    "step1Title": "Pick your task",
+    "step1Desc": "Find the problem you need to solve (e.g. Excel formulas, overdue invoice emails, meeting recaps).",
+    "step2Title": "Fill in your details",
+    "step2Desc": "Customize company name, amounts, and tone with an interactive form. Your prompt builds live.",
+    "step3Title": "1-Click Copy & Run",
+    "step3Desc": "Paste into ChatGPT, Claude, or Gemini—or open directly—for accurate results.",
+    "ctaTitle": "Ready to 3x your workplace productivity?",
+    "ctaSubtitle": "Explore the full solutions handbook and start automating repetitive work today.",
+    "ctaButton": "Explore all solutions"
+  },
+  "Solutions": {
+    "eyebrow": "Comprehensive Solutions Library",
+    "title": "AI Productivity Handbook for the Office",
+    "subtitle": "Search and choose the scenario you need. Customize a standardized prompt in 30 seconds to boost efficiency.",
+    "resultCount": "Found <bold>{count}</bold> matching solutions",
+    "emptyTitle": "No matching solutions found",
+    "emptyDesc": "Try a different keyword (e.g. \"Excel\", \"Reminder\", \"Meeting\") or clear some active filters.",
+    "emptyReset": "Clear filters & View all",
+    "loading": "Loading solutions library..."
+  },
+  "Filter": {
+    "searchPlaceholder": "Search by task (e.g. Excel formula, Payment reminder, Meeting notes, JD...)",
+    "deptLabel": "By Department / Function",
+    "allDepts": "All Departments",
+    "toolLabel": "AI Tool",
+    "difficultyLabel": "Difficulty",
+    "allOption": "All",
+    "difficulty": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "resetAll": "Clear all filters"
+  },
+  "Card": {
+    "bookmarkAdd": "Save to favorites",
+    "bookmarkRemove": "Remove from favorites",
+    "copySample": "Copy template",
+    "copied": "Copied",
+    "copyTitle": "Quick copy prompt template",
+    "details": "Details"
+  },
+  "SolutionDetail": {
+    "backToList": "Back to all solutions",
+    "breadcrumbHome": "Home",
+    "breadcrumbSolutions": "Solutions",
+    "toolPrefix": "Tool: {tool}",
+    "difficultyPrefix": "Level: {difficulty}",
+    "timePrefix": "Time: {time}",
+    "benefitsTitle": "Key benefits when applied:",
+    "step1Heading": "Step 1: Customize Your Complete Prompt",
+    "step2Heading": "Step 2: Step-by-Step Guide & Verification",
+    "relatedHeading": "Related solutions in {category}"
+  },
+  "PromptBuilder": {
+    "title": "Smart Dynamic Prompt Builder",
+    "subtitle": "Fill in the parameters below to automatically generate a standardized prompt",
+    "reset": "Reset defaults",
+    "resetTitle": "Restore default values",
+    "customParams": "Custom Parameters",
+    "outputLangLabel": "AI Response Language",
+    "outputLangVi": "Tiếng Việt",
+    "outputLangEn": "English",
+    "outputLangZh": "中文",
+    "livePreview": "Live Prompt Preview",
+    "charCount": "{count} chars",
+    "copied": "Copied to clipboard!",
+    "copyButton": "Copy Complete Prompt (1-Click)",
+    "quickOpen": "Quick open in:"
+  },
+  "StepByStep": {
+    "heading": "Step-by-Step Execution Guide",
+    "progress": "Progress: {percent}% ({done}/{total} steps)",
+    "markDone": "Mark step complete",
+    "unmark": "Uncheck",
+    "stepLabel": "Step {number}",
+    "proTip": "Pro tip: ",
+    "beforeAfterHeading": "Real Impact (Before & After AI)",
+    "contextLabel": "Scenario: {context}",
+    "beforeBadge": "Traditional Way (Before AI)",
+    "afterBadge": "With OfficeAI Hub (After AI)",
+    "mistakesHeading": "Common Mistakes to Avoid"
+  },
+  "Library": {
+    "eyebrow": "Personal Workspace",
+    "title": "Saved Solutions & Prompts",
+    "subtitle": "Your personal collection of go-to formulas and daily office workflows",
+    "exportAll": "Export All Prompts",
+    "copiedAll": "Copied all prompts!",
+    "clearAllTitle": "Clear all",
+    "clearConfirm": "Are you sure you want to remove all saved solutions?",
+    "loading": "Loading saved library...",
+    "emptyTitle": "No saved solutions yet",
+    "emptyDesc": "While browsing office scenarios, click the Bookmark icon to save your favorite prompts for quick access anytime.",
+    "emptyCta": "Explore solutions library",
+    "searchPlaceholder": "Search in saved solutions..."
+  },
+  "Chatbox": {
+    "openAria": "Open help assistant",
+    "toggleText": "How to use",
+    "assistantName": "OfficeAI Assistant",
+    "statusOnline": "Ready to help 24/7",
+    "resetTitle": "Reset conversation",
+    "closeTitle": "Close chatbox",
+    "welcome": "Hello! 👋 I'm the **OfficeAI Assistant**. Have any questions about how to use this site? Pick a quick question below or type your own!",
+    "resetMessage": "Conversation cleared. Which OfficeAI Hub feature would you like to learn about?",
+    "justNow": "Just now",
+    "typing": "Assistant is thinking...",
+    "inputPlaceholder": "Ask how to use a feature...",
+    "fallback": "Thanks for asking! You can browse **\"All Solutions\"** in the top menu to explore real office scenarios, or try popular topics like **Excel Formulas**, **Dynamic Prompt Builder**, **Bookmarks**, or **Payment Reminder Emails**! 😊"
+  }
+}

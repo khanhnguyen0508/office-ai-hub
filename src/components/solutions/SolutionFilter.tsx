@@ -1,8 +1,10 @@
 'use client';
 
 import React from 'react';
-import { CATEGORIES } from '@/data/categories';
-import { Search, X, Filter } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
+import { Locale } from '@/i18n/routing';
+import { getLocalizedCategories } from '@/data/getLocalizedData';
+import { Search, X } from 'lucide-react';
 
 interface SolutionFilterProps {
   searchQuery: string;
@@ -16,8 +18,8 @@ interface SolutionFilterProps {
   onReset: () => void;
 }
 
-const TOOLS = ['Tất cả', 'ChatGPT', 'Claude', 'Gemini'];
-const DIFFICULTIES = ['Tất cả', 'Cơ bản', 'Trung cấp', 'Nâng cao'];
+const TOOLS = ['all', 'ChatGPT', 'Claude', 'Gemini'] as const;
+const DIFFICULTIES = ['all', 'beginner', 'intermediate', 'advanced'] as const;
 
 export function SolutionFilter({
   searchQuery,
@@ -30,11 +32,15 @@ export function SolutionFilter({
   onDifficultyChange,
   onReset,
 }: SolutionFilterProps) {
+  const locale = useLocale() as Locale;
+  const t = useTranslations('Filter');
+  const categories = getLocalizedCategories(locale);
+
   const hasActiveFilters =
     searchQuery.trim() !== '' ||
     selectedCategory !== 'all' ||
-    selectedTool !== 'Tất cả' ||
-    selectedDifficulty !== 'Tất cả';
+    selectedTool !== 'all' ||
+    selectedDifficulty !== 'all';
 
   return (
     <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
@@ -45,7 +51,7 @@ export function SolutionFilter({
           type="text"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Tìm theo vấn đề (Ví dụ: Hàm Excel, Soạn email nhắc nợ, Tóm tắt họp, Viết JD...)"
+          placeholder={t('searchPlaceholder')}
           className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-slate-800"
         />
         {searchQuery && (
@@ -61,7 +67,7 @@ export function SolutionFilter({
       {/* Category Chips */}
       <div>
         <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-          Theo phòng ban / Nghiệp vụ
+          {t('deptLabel')}
         </label>
         <div className="flex flex-wrap gap-1.5">
           <button
@@ -72,9 +78,9 @@ export function SolutionFilter({
                 : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
             }`}
           >
-            Tất cả phòng ban
+            {t('allDepts')}
           </button>
-          {CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat.slug}
               onClick={() => onCategoryChange(cat.slug)}
@@ -90,11 +96,11 @@ export function SolutionFilter({
         </div>
       </div>
 
-      {/* Tool & Difficulty Dropdowns */}
+      {/* Tool & Difficulty */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
         <div>
           <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-            Công cụ AI
+            {t('toolLabel')}
           </label>
           <div className="flex flex-wrap gap-1.5">
             {TOOLS.map((tool) => (
@@ -107,7 +113,7 @@ export function SolutionFilter({
                     : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                 }`}
               >
-                {tool}
+                {tool === 'all' ? t('allOption') : tool}
               </button>
             ))}
           </div>
@@ -115,7 +121,7 @@ export function SolutionFilter({
 
         <div>
           <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-            Độ khó
+            {t('difficultyLabel')}
           </label>
           <div className="flex flex-wrap gap-1.5">
             {DIFFICULTIES.map((diff) => (
@@ -128,7 +134,7 @@ export function SolutionFilter({
                     : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                 }`}
               >
-                {diff}
+                {diff === 'all' ? t('allOption') : t(`difficulty.${diff}`)}
               </button>
             ))}
           </div>
@@ -142,7 +148,7 @@ export function SolutionFilter({
             onClick={onReset}
             className="inline-flex items-center gap-1 text-xs text-rose-600 hover:text-rose-700 font-semibold"
           >
-            <X className="w-3.5 h-3.5" /> Xóa tất cả bộ lọc
+            <X className="w-3.5 h-3.5" /> {t('resetAll')}
           </button>
         </div>
       )}

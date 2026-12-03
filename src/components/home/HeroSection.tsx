@@ -1,20 +1,20 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { 
-  Sparkles, 
-  Search, 
-  ArrowRight, 
-  CheckCircle, 
-  Zap, 
-  ShieldCheck, 
-  Clock
+import { useTranslations } from 'next-intl';
+import { useRouter } from '@/i18n/routing';
+import {
+  Sparkles,
+  Search,
+  ArrowRight,
+  Zap,
+  ShieldCheck,
+  Clock,
 } from 'lucide-react';
 
 export function HeroSection() {
   const router = useRouter();
+  const t = useTranslations('Hero');
   const [searchTerm, setSearchTerm] = useState('');
 
   const handleSearch = (e: React.FormEvent) => {
@@ -27,12 +27,12 @@ export function HeroSection() {
   };
 
   const hotPills = [
-    { label: 'Hàm Excel', query: 'Excel' },
-    { label: 'Nhắc công nợ', query: 'nhắc công nợ' },
-    { label: 'Biên bản họp', query: 'biên bản' },
-    { label: 'Slide thuyết trình', query: 'slide' },
-    { label: 'JD Tuyển dụng', query: 'tuyển dụng' },
-    { label: 'Bài viết LinkedIn', query: 'LinkedIn' },
+    { label: t('pills.excel'), query: 'Excel' },
+    { label: t('pills.debtEmail'), query: t('pills.debtEmail') },
+    { label: t('pills.meetingNotes'), query: t('pills.meetingNotes') },
+    { label: t('pills.slides'), query: 'Slide' },
+    { label: t('pills.hrJd'), query: 'JD' },
+    { label: t('pills.linkedin'), query: 'LinkedIn' },
   ];
 
   return (
@@ -44,20 +44,20 @@ export function HeroSection() {
         {/* Pill Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-100/80 border border-emerald-200 text-emerald-800 text-xs font-semibold shadow-xs">
           <Sparkles className="w-3.5 h-3.5 text-emerald-600 animate-pulse" />
-          <span>Nền tảng cẩm nang AI thực chiến cho người đi làm</span>
+          <span>{t('badge')}</span>
         </div>
 
         {/* Main Title */}
         <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-          Ứng Dụng AI Vào Công Việc Văn Phòng{' '}
+          {t('titlePrefix')}{' '}
           <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 bg-clip-text text-transparent">
-            Chuẩn Xác & Dễ Dàng
+            {t('titleHighlight')}
           </span>
         </h1>
 
         {/* Subtitle */}
         <p className="max-w-2xl mx-auto text-sm sm:text-lg text-slate-600 leading-relaxed">
-          Giải quyết các tác vụ ngốn giờ như xử lý Excel, soạn thảo email đối ngoại, viết báo cáo hay làm slide chỉ trong 30 giây với công cụ tùy biến Prompt động.
+          {t('subtitle')}
         </p>
 
         {/* Search Bar */}
@@ -68,21 +68,21 @@ export function HeroSection() {
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Bạn đang đau đầu vì tác vụ nào? (Ví dụ: Excel, Email nhắc nợ, Slide...)"
+              placeholder={t('searchPlaceholder')}
               className="w-full px-3 py-2 text-xs sm:text-sm bg-transparent border-none text-slate-800 placeholder:text-slate-400 focus:outline-none"
             />
             <button
               type="submit"
               className="flex-shrink-0 px-4 sm:px-6 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-xs active:scale-95 flex items-center gap-1.5"
             >
-              Tìm giải pháp <ArrowRight className="w-4 h-4" />
+              {t('searchButton')} <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </form>
 
         {/* Hot Pills */}
         <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-xs text-slate-500">
-          <span className="font-medium text-slate-400">Gợi ý tìm nhanh:</span>
+          <span className="font-medium text-slate-400">{t('quickSuggestions')}</span>
           {hotPills.map((pill) => (
             <button
               key={pill.label}
@@ -101,8 +101,8 @@ export function HeroSection() {
               <Zap className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-slate-900">Dynamic Prompt Builder</h4>
-              <p className="text-[11px] text-slate-500 mt-0.5">Điền form biến số ráp prompt tức thì</p>
+              <h4 className="text-xs font-bold text-slate-900">{t('trust.builderTitle')}</h4>
+              <p className="text-[11px] text-slate-500 mt-0.5">{t('trust.builderDesc')}</p>
             </div>
           </div>
 
@@ -111,8 +111,8 @@ export function HeroSection() {
               <Clock className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-slate-900">Tiết kiệm 80% thời gian</h4>
-              <p className="text-[11px] text-slate-500 mt-0.5">Áp dụng ngay không cần học lý thuyết</p>
+              <h4 className="text-xs font-bold text-slate-900">{t('trust.timeTitle')}</h4>
+              <p className="text-[11px] text-slate-500 mt-0.5">{t('trust.timeDesc')}</p>
             </div>
           </div>
 
@@ -121,8 +121,8 @@ export function HeroSection() {
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-slate-900">100% Chuyên sâu văn phòng</h4>
-              <p className="text-[11px] text-slate-500 mt-0.5">Đã được kiểm chứng thực tế tại doanh nghiệp</p>
+              <h4 className="text-xs font-bold text-slate-900">{t('trust.focusTitle')}</h4>
+              <p className="text-[11px] text-slate-500 mt-0.5">{t('trust.focusDesc')}</p>
             </div>
           </div>
         </div>

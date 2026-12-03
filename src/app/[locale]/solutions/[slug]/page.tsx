@@ -1,45 +1,54 @@
 import React from 'react';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Link, routing, Locale } from '@/i18n/routing';
 import { USE_CASES } from '@/data/useCases';
-import { CATEGORIES } from '@/data/categories';
+import {
+  getLocalizedCategories,
+  getLocalizedUseCaseBySlug,
+  getLocalizedUseCases,
+} from '@/data/getLocalizedData';
 import { DynamicPromptBuilder } from '@/components/prompt-builder/DynamicPromptBuilder';
 import { StepByStepGuide } from '@/components/workflow/StepByStepGuide';
 import { SolutionCard } from '@/components/solutions/SolutionCard';
-import { 
-  ArrowLeft, 
-  Clock, 
-  Sparkles, 
-  CheckCircle2, 
-  Bookmark, 
-  Share2, 
+import {
+  ArrowLeft,
+  Clock,
+  Sparkles,
+  CheckCircle2,
   Layers,
-  Bot
 } from 'lucide-react';
 
 interface Props {
   params: {
+    locale: Locale;
     slug: string;
   };
 }
 
 export function generateStaticParams() {
-  return USE_CASES.map((item) => ({
-    slug: item.slug,
-  }));
+  return routing.locales.flatMap((locale) =>
+    USE_CASES.map((item) => ({
+      locale,
+      slug: item.slug,
+    }))
+  );
 }
 
-export default function SolutionDetailPage({ params }: Props) {
-  const useCase = USE_CASES.find((item) => item.slug === params.slug);
+export default async function SolutionDetailPage({ params }: Props) {
+  setRequestLocale(params.locale);
+  const t = await getTranslations('SolutionDetail');
+  const useCase = getLocalizedUseCaseBySlug(params.slug, params.locale);
 
   if (!useCase) {
     notFound();
   }
 
-  const category = CATEGORIES.find((c) => c.slug === useCase.categorySlug);
-  const relatedCases = USE_CASES.filter(
-    (item) => item.id !== useCase.id && item.categorySlug === useCase.categorySlug
-  ).slice(0, 3);
+  const categories = getLocalizedCategories(params.locale);
+  const category = categories.find((c) => c.slug === useCase.categorySlug);
+  const relatedCases = getLocalizedUseCases(params.locale)
+    .filter((item) => item.id !== useCase.id && item.categorySlug === useCase.categorySlug)
+    .slice(0, 3);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
@@ -49,12 +58,12 @@ export default function SolutionDetailPage({ params }: Props) {
           href="/solutions"
           className="inline-flex items-center gap-1.5 text-slate-500 hover:text-emerald-600 transition-colors font-medium"
         >
-          <ArrowLeft className="w-4 h-4" /> Quay lại danh sách giải pháp
+          <ArrowLeft className="w-4 h-4" /> {t('backToList')}
         </Link>
         <div className="hidden sm:flex items-center gap-1.5 text-slate-400">
-          <Link href="/" className="hover:text-slate-600">Trang chủ</Link>
+          <Link href="/" className="hover:text-slate-600">{t('breadcrumbHome')}</Link>
           <span>/</span>
-          <Link href="/solutions" className="hover:text-slate-600">Giải pháp</Link>
+          <Link href="/solutions" className="hover:text-slate-600">{t('breadcrumbSolutions')}</Link>
           <span>/</span>
           <span className="text-slate-700 font-medium truncate max-w-[200px]">{useCase.title}</span>
         </div>
@@ -70,13 +79,13 @@ export default function SolutionDetailPage({ params }: Props) {
             </span>
           )}
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
-            Công cụ: {useCase.targetTool}
+            {t('toolPrefix', { tool: useCase.targetTool })}
           </span>
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-            Độ khó: {useCase.difficulty}
+            {t('difficultyPrefix', { difficulty: useCase.difficulty })}
           </span>
           <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-50 text-slate-500 flex items-center gap-1">
-            <Clock className="w-3.5 h-3.5 text-slate-400" /> Thời gian: {useCase.estimatedTime}
+            <Clock className="w-3.5 h-3.5 text-slate-400" /> {t('timePrefix', { time: useCase.estimatedTime })}
           </span>
         </div>
 
@@ -93,7 +102,7 @@ export default function SolutionDetailPage({ params }: Props) {
         {/* Benefits Grid */}
         <div className="pt-4 border-t border-slate-100">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
-            Lợi ích đạt được khi áp dụng:
+            {t('benefitsTitle')}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {useCase.benefits.map((benefit, idx) => (
@@ -108,14 +117,14 @@ export default function SolutionDetailPage({ params }: Props) {
         </div>
       </div>
 
-      {/* SECTION 1: DYNAMIC PROMPT BUILDER (STAR FEATURE) */}
+      {/* SECTION 1: DYNAMIC PROMPT BUILDER */}
       <section className="space-y-3">
         <div className="flex items-center gap-2">
           <div className="p-1.5 bg-emerald-100 text-emerald-700 rounded-lg">
             <Sparkles className="w-4 h-4" />
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-            Bước 1: Tùy Biến Prompt Hoàn Chỉnh Của Riêng Bạn
+            {t('step1Heading')}
           </h2>
         </div>
         <DynamicPromptBuilder
@@ -133,7 +142,7 @@ export default function SolutionDetailPage({ params }: Props) {
             <Layers className="w-4 h-4" />
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-            Bước 2: Hướng Dẫn Quy Trình Thực Hiện & Kiểm Chứng
+            {t('step2Heading')}
           </h2>
         </div>
         <StepByStepGuide
@@ -147,7 +156,7 @@ export default function SolutionDetailPage({ params }: Props) {
       {relatedCases.length > 0 && (
         <section className="space-y-4 pt-8 border-t border-slate-200/80">
           <h2 className="text-xl font-bold text-slate-900">
-            Các giải pháp liên quan trong ngành {category?.name}
+            {t('relatedHeading', { category: category?.name ?? '' })}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {relatedCases.map((rel) => (

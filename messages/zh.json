@@ -1,0 +1,174 @@
+{
+  "Metadata": {
+    "title": "OfficeAI Hub - 职场人士的 AI 实战手册与效率工具箱",
+    "description": "100% 专注于办公效率的 AI 实战手册与工具箱：Excel 公式、催款邮件、会议纪要与专业演示文稿。",
+    "keywords": "办公 AI, AI 提示词, Excel AI 公式, 办公自动化, Office AI, Dynamic Prompt Builder"
+  },
+  "Navbar": {
+    "badge": "实战",
+    "home": "首页",
+    "solutions": "全部方案",
+    "library": "我的收藏",
+    "ctaDesktop": "探索方案",
+    "ctaMobile": "立即探索全部方案",
+    "openMenu": "菜单",
+    "languageLabel": "语言"
+  },
+  "Footer": {
+    "description": "100% 专注于办公效率的 AI 实战手册与工具平台，帮助职场人士自动化重复性工作，每天提升 3 倍工作效率。",
+    "popularDepts": "热门部门",
+    "supportedTools": "支持的 AI 工具",
+    "personalLibrary": "个人收藏库",
+    "copyright": "© 2026 OfficeAI Hub. 致力于全面提升现代职场人士的工作效率。",
+    "madeWithPrefix": "献给每一位职场人，用心与",
+    "madeWithSuffix": "打造"
+  },
+  "Hero": {
+    "badge": "面向职场人士的 AI 实战手册平台",
+    "titlePrefix": "将 AI 融入日常办公",
+    "titleHighlight": "精准且轻松",
+    "subtitle": "借助动态提示词生成器，在 30 秒内解决 Excel 公式、商务邮件、工作报告和演示文稿等耗时任务。",
+    "searchPlaceholder": "哪个办公任务正让您头疼？（如：Excel、催款邮件、PPT...）",
+    "searchButton": "查找方案",
+    "quickSuggestions": "热门搜索：",
+    "pills": {
+      "excel": "Excel 公式",
+      "debtEmail": "催款邮件",
+      "meetingNotes": "会议纪要",
+      "slides": "演示文稿",
+      "hrJd": "招聘 JD",
+      "linkedin": "LinkedIn 帖文"
+    },
+    "trust": {
+      "builderTitle": "动态提示词生成器",
+      "builderDesc": "填写变量表单即可实时生成提示词",
+      "timeTitle": "节省 80% 工作时间",
+      "timeDesc": "无需学习复杂理论，拿来即用",
+      "focusTitle": "100% 专注办公场景",
+      "focusDesc": "经过真实企业业务流程验证"
+    }
+  },
+  "Home": {
+    "featuredTag": "最受欢迎",
+    "featuredTitle": "热门办公实战场景",
+    "featuredSubtitle": "职场人士每天都在复制并应用的最高频办公难题",
+    "viewAll": "查看全部方案",
+    "deptBadge": "按部门探索",
+    "deptTitle": "精准解决各业务部门痛点",
+    "deptSubtitle": "无论您从事财务、人事、市场还是销售，都有为您量身定制的 AI 工作流",
+    "solutionCount": "{count} 个方案",
+    "howItWorksTag": "30 秒极速流程",
+    "howItWorksTitle": "如何使用 OfficeAI Hub 高效省时",
+    "howItWorksSubtitle": "无需死记硬背理论，只需简单 3 步即可搞定工作",
+    "step1Title": "选择遇到的问题",
+    "step1Desc": "搜索您需要处理的办公场景（如：编写 Excel 公式、催款邮件、整理会议纪要）。",
+    "step2Title": "填写个性化参数",
+    "step2Desc": "通过交互表单自定义公司名称、金额与语气，提示词将自动实时拼接完成。",
+    "step3Title": "一键复制并应用",
+    "step3Desc": "粘贴到 ChatGPT / Claude / Gemini 或直接跳转打开，即可获得精准结果。",
+    "ctaTitle": "准备好让工作效率提升 3 倍了吗？",
+    "ctaSubtitle": "探索完整方案库，从今天开始自动化您的日常重复工作。",
+    "ctaButton": "开始探索全部方案"
+  },
+  "Solutions": {
+    "eyebrow": "全方位解决方案库",
+    "title": "职场 AI 高效应用实战手册",
+    "subtitle": "搜索并选择您要处理的场景，30 秒内自定义标准化提示词，大幅提升产出。",
+    "resultCount": "找到 <bold>{count}</bold> 个匹配方案",
+    "emptyTitle": "未找到匹配的解决方案",
+    "emptyDesc": "请尝试更换关键词（如：“Excel”、“催款”、“会议”）或清除部分筛选条件。",
+    "emptyReset": "清除筛选并查看全部",
+    "loading": "正在加载方案库..."
+  },
+  "Filter": {
+    "searchPlaceholder": "按问题搜索（如：Excel 公式、催款邮件、会议纪要、招聘 JD...）",
+    "deptLabel": "按部门 / 业务领域",
+    "allDepts": "全部部门",
+    "toolLabel": "AI 工具",
+    "difficultyLabel": "难度等级",
+    "allOption": "全部",
+    "difficulty": {
+      "beginner": "基础",
+      "intermediate": "中级",
+      "advanced": "高级"
+    },
+    "resetAll": "清除全部筛选"
+  },
+  "Card": {
+    "bookmarkAdd": "添加到收藏",
+    "bookmarkRemove": "取消收藏",
+    "copySample": "复制模板",
+    "copied": "已复制",
+    "copyTitle": "快速复制提示词模板",
+    "details": "查看详情"
+  },
+  "SolutionDetail": {
+    "backToList": "返回方案列表",
+    "breadcrumbHome": "首页",
+    "breadcrumbSolutions": "解决方案",
+    "toolPrefix": "工具：{tool}",
+    "difficultyPrefix": "难度：{difficulty}",
+    "timePrefix": "耗时：{time}",
+    "benefitsTitle": "应用后可获得的收益：",
+    "step1Heading": "第 1 步：自定义您的专属完整提示词",
+    "step2Heading": "第 2 步：分步操作指南与效果验证",
+    "relatedHeading": "{category} 领域的相关方案"
+  },
+  "PromptBuilder": {
+    "title": "智能动态提示词生成器",
+    "subtitle": "在下方填写您的具体参数，自动生成最标准化的高质量提示词",
+    "reset": "恢复默认",
+    "resetTitle": "恢复默认值",
+    "customParams": "自定义参数",
+    "outputLangLabel": "AI 回复语言",
+    "outputLangVi": "Tiếng Việt",
+    "outputLangEn": "English",
+    "outputLangZh": "中文",
+    "livePreview": "实时提示词预览",
+    "charCount": "{count} 字符",
+    "copied": "已复制到剪贴板！",
+    "copyButton": "一键复制完整提示词",
+    "quickOpen": "快速在以下工具打开："
+  },
+  "StepByStep": {
+    "heading": "标准分步执行流程",
+    "progress": "进度：{percent}%（已完成 {done}/{total} 步）",
+    "markDone": "标记完成",
+    "unmark": "取消勾选",
+    "stepLabel": "第 {number} 步",
+    "proTip": "实战技巧：",
+    "beforeAfterHeading": "实际效果对比（使用 AI 前后）",
+    "contextLabel": "场景：{context}",
+    "beforeBadge": "传统方式（使用 AI 前）",
+    "afterBadge": "使用 OfficeAI Hub（使用 AI 后）",
+    "mistakesHeading": "常见避坑指南"
+  },
+  "Library": {
+    "eyebrow": "个人工作空间",
+    "title": "已收藏的方案与提示词",
+    "subtitle": "汇总您日常高频使用的公式与标准办公工作流",
+    "exportAll": "导出全部提示词",
+    "copiedAll": "已复制全部提示词！",
+    "clearAllTitle": "清空全部",
+    "clearConfirm": "确定要删除所有已收藏的解决方案吗？",
+    "loading": "正在加载收藏库...",
+    "emptyTitle": "您尚未收藏任何方案",
+    "emptyDesc": "浏览办公场景时，点击书签图标即可收藏心仪的提示词，随时快速取用。",
+    "emptyCta": "探索方案库",
+    "searchPlaceholder": "在已收藏的方案中搜索..."
+  },
+  "Chatbox": {
+    "openAria": "打开使用助手",
+    "toggleText": "使用帮助",
+    "assistantName": "OfficeAI 小助手",
+    "statusOnline": "7×24 小时在线解答",
+    "resetTitle": "重置对话",
+    "closeTitle": "关闭聊天窗",
+    "welcome": "您好！👋 我是 **OfficeAI 小助手**。对网站功能有任何疑问吗？您可以点击下方快捷问题，或直接输入您的问题！",
+    "resetMessage": "对话已重置。您想了解 OfficeAI Hub 的哪项功能？",
+    "justNow": "刚刚",
+    "typing": "小助手正在思考...",
+    "inputPlaceholder": "询问功能使用方法...",
+    "fallback": "感谢您的提问！您可以点击顶部菜单的 **“全部方案”** 浏览真实办公场景，或尝试热门主题：**Excel 公式**、**动态提示词生成器**、**收藏功能** 或 **催款邮件** 哦！😊"
+  }
+}
