@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { PromptVariable } from '@/types';
 import { copyToClipboard } from '@/lib/utils';
 import confetti from 'canvas-confetti';
@@ -11,7 +11,8 @@ import {
   ExternalLink, 
   Sparkles, 
   SlidersHorizontal,
-  Bot
+  Bot,
+  Share2
 } from 'lucide-react';
 
 interface DynamicPromptBuilderProps {
@@ -38,6 +39,32 @@ export function DynamicPromptBuilder({
 
   const [formValues, setFormValues] = useState<Record<string, string | number>>(initialValues);
   const [copied, setCopied] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
+
+  // Hydrate form values from URL ?p= preset if present
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const preset = params.get('p');
+    if (!preset) return;
+
+    try {
+      const json = decodeURIComponent(escape(atob(preset)));
+      const parsed = JSON.parse(json) as Record<string, unknown>;
+      if (parsed && typeof parsed === 'object') {
+        const validKeys = new Set(variables.map((v) => v.id));
+        const nextValues: Record<string, string | number> = { ...initialValues };
+        Object.entries(parsed).forEach(([k, v]) => {
+          if (validKeys.has(k) && (typeof v === 'string' || typeof v === 'number')) {
+            nextValues[k] = v;
+          }
+        });
+        setFormValues(nextValues);
+      }
+    } catch {
+      // Ignore malformed preset param
+    }
+  }, [variables, initialValues]);
 
   const handleInputChange = (id: string, value: string | number) => {
     setFormValues((prev) => ({
@@ -48,6 +75,31 @@ export function DynamicPromptBuilder({
 
   const handleReset = () => {
     setFormValues(initialValues);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('p')) {
+        url.searchParams.delete('p');
+        window.history.replaceState({}, '', url.toString());
+      }
+    }
+  };
+
+  const handleSharePreset = async () => {
+    if (typeof window === 'undefined') return;
+    try {
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(formValues))));
+      const url = new URL(window.location.href);
+      url.searchParams.set('p', encoded);
+      const shareUrl = url.toString();
+      window.history.replaceState({}, '', shareUrl);
+      const success = await copyToClipboard(shareUrl);
+      if (success) {
+        setShareCopied(true);
+        setTimeout(() => setShareCopied(false), 2500);
+      }
+    } catch {
+      // Ignore encoding errors
+    }
   };
 
   // Compile final prompt text
@@ -98,14 +150,34 @@ export function DynamicPromptBuilder({
           </div>
         </div>
 
-        <button
-          onClick={handleReset}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors border border-white/15"
-          title="Khôi phục giá trị mặc định"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          Đặt lại mặc định
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleSharePreset}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white/15 hover:bg-white/25 text-white rounded-lg transition-colors border border-white/20"
+            title="Tạo link chia sẻ với các thông số đã điền sẵn"
+          >
+            {shareCopied ? (
+              <>
+                <Check className="w-3.5 h-3.5 text-emerald-200" />
+                Đã copy link!
+              </>
+            ) : (
+              <>
+                <Share2 className="w-3.5 h-3.5" />
+                Chia sẻ cấu hình
+              </>
+            )}
+          </button>
+
+          <button
+            onClick={handleReset}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors border border-white/15"
+            title="Khôi phục giá trị mặc định"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            Đặt lại mặc định
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
