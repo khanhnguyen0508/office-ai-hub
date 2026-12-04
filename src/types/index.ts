@@ -1,6 +1,7 @@
 export type ToolType = 'ChatGPT' | 'Claude' | 'Gemini' | 'Copilot' | 'Perplexity' | 'Notion AI';
 
-export type DifficultyLevel = 'Cơ bản' | 'Trung cấp' | 'Nâng cao';
+export type DifficultyLevel = string;
+export type DifficultyKey = 'beginner' | 'intermediate' | 'advanced';
 
 export interface Category {
   id: string;
@@ -49,6 +50,7 @@ export interface UseCase {
   summary: string;
   targetTool: ToolType;
   difficulty: DifficultyLevel;
+  difficultyKey?: DifficultyKey;
   estimatedTime: string;
   tags: string[];
   benefits: string[];
@@ -69,4 +71,29 @@ export interface UserBookmark {
   useCaseId: string;
   savedAt: string;
   customVariables?: Record<string, string | number>;
+}
+
+export interface CategoryTranslationOverlay {
+  name: string;
+  description: string;
+}
+
+export interface PromptVariableTranslationOverlay {
+  label: string;
+  placeholder?: string;
+  helpText?: string;
+  optionsLabels?: string[];
+}
+
+export interface UseCaseTranslationOverlay {
+  title: string;
+  summary: string;
+  difficulty: string;
+  estimatedTime: string;
+  tags: string[];
+  benefits: string[];
+  workflow: WorkflowStep[];
+  beforeAfter?: BeforeAfterComparison;
+  commonMistakes?: string[];
+  variableLabels: Record<string, PromptVariableTranslationOverlay>;
 }

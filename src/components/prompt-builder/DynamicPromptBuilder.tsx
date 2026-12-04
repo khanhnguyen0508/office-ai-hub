@@ -1,18 +1,21 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { Locale } from '@/i18n/routing';
 import { PromptVariable } from '@/types';
 import { copyToClipboard } from '@/lib/utils';
 import confetti from 'canvas-confetti';
-import { 
-  Copy, 
-  Check, 
-  RotateCcw, 
-  ExternalLink, 
-  Sparkles, 
+import {
+  Copy,
+  Check,
+  RotateCcw,
+  ExternalLink,
+  Sparkles,
   SlidersHorizontal,
   Bot,
-  Share2
+  Share2,
+  Languages,
 } from 'lucide-react';
 
 interface DynamicPromptBuilderProps {
@@ -22,13 +25,19 @@ interface DynamicPromptBuilderProps {
   useCaseTitle: string;
 }
 
+const OUTPUT_LANGUAGE_DIRECTIVES: Record<Locale, string> = {
+  vi: '\n\nYêu cầu ngôn ngữ phản hồi: Vui lòng trả lời hoàn toàn bằng Tiếng Việt.',
+  en: '\n\nResponse language requirement: Please respond completely in English.',
+  zh: '\n\n回复语言要求：请完全使用简体中文回复。',
+};
+
 export function DynamicPromptBuilder({
   templateText,
   variables,
-  targetTool = 'ChatGPT',
-  useCaseTitle,
 }: DynamicPromptBuilderProps) {
-  // Initialize form state with default values
+  const pageLocale = useLocale() as Locale;
+  const t = useTranslations('PromptBuilder');
+
   const initialValues = useMemo(() => {
     const values: Record<string, string | number> = {};
     variables.forEach((v) => {
@@ -38,6 +47,7 @@ export function DynamicPromptBuilder({
   }, [variables]);
 
   const [formValues, setFormValues] = useState<Record<string, string | number>>(initialValues);
+  const [outputLanguage, setOutputLanguage] = useState<Locale>(pageLocale);
   const [copied, setCopied] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
 
@@ -75,6 +85,7 @@ export function DynamicPromptBuilder({
 
   const handleReset = () => {
     setFormValues(initialValues);
+    setOutputLanguage(pageLocale);
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
       if (url.searchParams.has('p')) {
@@ -102,15 +113,15 @@ export function DynamicPromptBuilder({
     }
   };
 
-  // Compile final prompt text
+  // Compile final prompt text + append AI response language instruction
   const compiledPrompt = useMemo(() => {
     let result = templateText;
     variables.forEach((v) => {
       const val = formValues[v.id] !== undefined ? String(formValues[v.id]) : '';
       result = result.split(`{${v.id}}`).join(val);
     });
-    return result;
-  }, [templateText, variables, formValues]);
+    return `${result}${OUTPUT_LANGUAGE_DIRECTIVES[outputLanguage]}`;
+  }, [templateText, variables, formValues, outputLanguage]);
 
   const handleCopy = async () => {
     const success = await copyToClipboard(compiledPrompt);
@@ -121,7 +132,7 @@ export function DynamicPromptBuilder({
           particleCount: 50,
           spread: 60,
           origin: { y: 0.8 },
-          colors: ['#10b981', '#06b6d4', '#34d399']
+          colors: ['#10b981', '#06b6d4', '#34d399'],
         });
       } catch {
         // ignore in non-browser env
@@ -143,9 +154,9 @@ export function DynamicPromptBuilder({
             <Sparkles className="w-5 h-5 text-emerald-200" />
           </div>
           <div>
-            <h3 className="font-bold text-lg leading-tight">Bộ Tùy Biến Prompt Thông Minh</h3>
+            <h3 className="font-bold text-lg leading-tight">{t('title')}</h3>
             <p className="text-xs text-emerald-100/90 mt-0.5">
-              Điền các thông số bên dưới để tự động tạo prompt chuẩn hóa cao nhất
+              {t('subtitle')}
             </p>
           </div>
         </div>
@@ -172,10 +183,10 @@ export function DynamicPromptBuilder({
           <button
             onClick={handleReset}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors border border-white/15"
-            title="Khôi phục giá trị mặc định"
+            title={t('resetTitle')}
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            Đặt lại mặc định
+            {t('reset')}
           </button>
         </div>
       </div>
@@ -185,7 +196,37 @@ export function DynamicPromptBuilder({
         <div className="lg:col-span-5 p-6 bg-slate-50/50 space-y-4">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
             <SlidersHorizontal className="w-4 h-4 text-emerald-600" />
-            Các thông số tùy chỉnh
+            {t('customParams')}
+          </div>
+
+          {/* Output Language Selector */}
+          <div className="p-3 bg-white rounded-xl border border-emerald-200/80 space-y-2">
+            <label className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
+              <Languages className="w-3.5 h-3.5 text-emerald-600" />
+              {t('outputLangLabel')}
+            </label>
+            <div className="grid grid-cols-3 gap-1.5">
+              {(
+                [
+                  { code: 'vi', label: t('outputLangVi') },
+                  { code: 'en', label: t('outputLangEn') },
+                  { code: 'zh', label: t('outputLangZh') },
+                ] as const
+              ).map((lang) => (
+                <button
+                  key={lang.code}
+                  type="button"
+                  onClick={() => setOutputLanguage(lang.code)}
+                  className={`px-2 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                    outputLanguage === lang.code
+                      ? 'bg-emerald-500 text-white shadow-xs'
+                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                  }`}
+                >
+                  {lang.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {variables.map((variable) => (
@@ -242,10 +283,10 @@ export function DynamicPromptBuilder({
             <div className="flex items-center justify-between mb-3">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Live Prompt Preview
+                {t('livePreview')}
               </span>
               <span className="text-xs text-slate-400">
-                {compiledPrompt.length} ký tự
+                {t('charCount', { count: compiledPrompt.length })}
               </span>
             </div>
 
@@ -269,12 +310,12 @@ export function DynamicPromptBuilder({
               {copied ? (
                 <>
                   <Check className="w-4 h-4 animate-bounce" />
-                  Đã sao chép vào bộ nhớ tạm!
+                  {t('copied')}
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4" />
-                  Sao chép Prompt hoàn chỉnh (1-Click)
+                  {t('copyButton')}
                 </>
               )}
             </button>
@@ -282,7 +323,7 @@ export function DynamicPromptBuilder({
             {/* Quick Open in External AI */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
               <span className="text-xs font-medium text-slate-500 flex items-center gap-1">
-                <Bot className="w-3.5 h-3.5 text-slate-400" /> Mở nhanh trong:
+                <Bot className="w-3.5 h-3.5 text-slate-400" /> {t('quickOpen')}
               </span>
               <div className="flex items-center gap-2">
                 <a

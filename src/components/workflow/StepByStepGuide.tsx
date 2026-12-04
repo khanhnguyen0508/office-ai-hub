@@ -1,15 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { WorkflowStep, BeforeAfterComparison } from '@/types';
-import { 
-  CheckCircle2, 
-  Circle, 
-  Lightbulb, 
-  AlertTriangle, 
-  ArrowRight,
+import {
+  CheckCircle2,
+  Circle,
+  Lightbulb,
+  AlertTriangle,
   Sparkles,
-  Layers
+  Layers,
 } from 'lucide-react';
 
 interface StepByStepGuideProps {
@@ -23,6 +23,7 @@ export function StepByStepGuide({
   beforeAfter,
   commonMistakes,
 }: StepByStepGuideProps) {
+  const t = useTranslations('StepByStep');
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
 
   const toggleStep = (stepNumber: number) => {
@@ -42,10 +43,14 @@ export function StepByStepGuide({
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <Layers className="w-5 h-5 text-emerald-600" />
-            <h3 className="font-bold text-slate-900 text-base">Quy trình thực hiện chuẩn từng bước</h3>
+            <h3 className="font-bold text-slate-900 text-base">{t('heading')}</h3>
           </div>
           <span className="text-xs font-semibold px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-200">
-            Tiến độ: {progressPercent}% ({completedSteps.length}/{steps.length} bước)
+            {t('progress', {
+              percent: progressPercent,
+              done: completedSteps.length,
+              total: steps.length,
+            })}
           </span>
         </div>
 
@@ -75,7 +80,7 @@ export function StepByStepGuide({
                   <button
                     type="button"
                     className="mt-0.5 text-emerald-600 flex-shrink-0 transition-transform active:scale-90"
-                    aria-label={isDone ? 'Bỏ chọn' : 'Hoàn thành bước'}
+                    aria-label={isDone ? t('unmark') : t('markDone')}
                   >
                     {isDone ? (
                       <CheckCircle2 className="w-5 h-5 fill-emerald-500 text-white" />
@@ -87,7 +92,7 @@ export function StepByStepGuide({
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                        Bước {step.stepNumber}
+                        {t('stepLabel', { number: step.stepNumber })}
                       </span>
                       <h4
                         className={`text-sm font-bold ${
@@ -120,7 +125,7 @@ export function StepByStepGuide({
                       <div className="mt-3 flex items-start gap-2 bg-amber-50/80 border border-amber-200/80 px-3 py-2 rounded-lg text-xs text-amber-900">
                         <Lightbulb className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
                         <div>
-                          <strong className="font-semibold text-amber-950">Mẹo thực chiến: </strong>
+                          <strong className="font-semibold text-amber-950">{t('proTip')}</strong>
                           {step.proTip}
                         </div>
                       </div>
@@ -139,26 +144,26 @@ export function StepByStepGuide({
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-cyan-600" />
             <h3 className="font-bold text-slate-900 text-base">
-              Hiệu quả thực tế (So sánh Trước & Sau khi dùng AI)
+              {t('beforeAfterHeading')}
             </h3>
           </div>
-          <p className="text-xs text-slate-500">Tình huống: {beforeAfter.context}</p>
+          <p className="text-xs text-slate-500">
+            {t('contextLabel', { context: beforeAfter.context })}
+          </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Before */}
             <div className="p-4 rounded-xl bg-rose-50/60 border border-rose-200/80 text-rose-950 space-y-2">
               <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 bg-rose-200 text-rose-800 rounded">
-                Cách làm truyền thống (Trước AI)
+                {t('beforeBadge')}
               </span>
               <p className="text-xs sm:text-sm text-rose-900 leading-relaxed">
                 {beforeAfter.before}
               </p>
             </div>
 
-            {/* After */}
             <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/80 text-emerald-950 space-y-2">
               <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded">
-                Khi áp dụng OfficeAI Hub (Sau AI)
+                {t('afterBadge')}
               </span>
               <p className="text-xs sm:text-sm text-emerald-900 leading-relaxed font-medium">
                 {beforeAfter.after}
@@ -173,7 +178,7 @@ export function StepByStepGuide({
         <div className="p-5 rounded-2xl bg-amber-50/60 border border-amber-200/80 text-amber-950 space-y-3">
           <div className="flex items-center gap-2 text-amber-800 font-bold text-sm">
             <AlertTriangle className="w-4 h-4 text-amber-600" />
-            Những sai lầm phổ biến cần tránh
+            {t('mistakesHeading')}
           </div>
           <ul className="space-y-1.5 text-xs sm:text-sm text-amber-900">
             {commonMistakes.map((mistake, idx) => (

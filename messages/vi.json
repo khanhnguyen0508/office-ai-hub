@@ -1,0 +1,174 @@
+{
+  "Metadata": {
+    "title": "OfficeAI Hub - Cẩm Nang & Trợ Thủ AI Cho Dân Văn Phòng",
+    "description": "Nền tảng cẩm nang và công cụ thực chiến 100% chuyên sâu vào năng suất văn phòng: Hàm Excel, email nhắc nợ, biên bản họp, slide thuyết trình chuẩn hóa.",
+    "keywords": "AI văn phòng, Prompt văn phòng, Hàm Excel AI, Tự động hóa văn phòng, Office AI, Dynamic Prompt Builder"
+  },
+  "Navbar": {
+    "badge": "Thực chiến",
+    "home": "Trang chủ",
+    "solutions": "Tất cả giải pháp",
+    "library": "Kho yêu thích",
+    "ctaDesktop": "Khám phá giải pháp",
+    "ctaMobile": "Khám phá giải pháp ngay",
+    "openMenu": "Menu",
+    "languageLabel": "Ngôn ngữ"
+  },
+  "Footer": {
+    "description": "Nền tảng cẩm nang và công cụ thực chiến 100% chuyên sâu vào năng suất văn phòng, giúp người đi làm tự động hóa các tác vụ lặp lại và gia tăng x3 hiệu suất mỗi ngày.",
+    "popularDepts": "Phòng ban phổ biến",
+    "supportedTools": "Công cụ AI hỗ trợ",
+    "personalLibrary": "Kho yêu thích cá nhân",
+    "copyright": "© 2026 OfficeAI Hub. Phát triển nhằm tối ưu hóa năng suất người lao động Việt Nam.",
+    "madeWithPrefix": "Dành tặng dân văn phòng với",
+    "madeWithSuffix": "và AI"
+  },
+  "Hero": {
+    "badge": "Nền tảng cẩm nang AI thực chiến cho người đi làm",
+    "titlePrefix": "Ứng Dụng AI Vào Công Việc Văn Phòng",
+    "titleHighlight": "Chuẩn Xác & Dễ Dàng",
+    "subtitle": "Giải quyết các tác vụ ngốn giờ như xử lý Excel, soạn thảo email đối ngoại, viết báo cáo hay làm slide chỉ trong 30 giây với công cụ tùy biến Prompt động.",
+    "searchPlaceholder": "Bạn đang đau đầu vì tác vụ nào? (Ví dụ: Excel, Email nhắc nợ, Slide...)",
+    "searchButton": "Tìm giải pháp",
+    "quickSuggestions": "Gợi ý tìm nhanh:",
+    "pills": {
+      "excel": "Hàm Excel",
+      "debtEmail": "Nhắc công nợ",
+      "meetingNotes": "Biên bản họp",
+      "slides": "Slide thuyết trình",
+      "hrJd": "JD Tuyển dụng",
+      "linkedin": "Bài viết LinkedIn"
+    },
+    "trust": {
+      "builderTitle": "Dynamic Prompt Builder",
+      "builderDesc": "Điền form biến số ráp prompt tức thì",
+      "timeTitle": "Tiết kiệm 80% thời gian",
+      "timeDesc": "Áp dụng ngay không cần học lý thuyết",
+      "focusTitle": "100% Chuyên sâu văn phòng",
+      "focusDesc": "Đã được kiểm chứng thực tế tại doanh nghiệp"
+    }
+  },
+  "Home": {
+    "featuredTag": "Được sử dụng nhiều nhất",
+    "featuredTitle": "Tình Huống Văn Phòng Tiêu Biểu",
+    "featuredSubtitle": "Những bài toán thường gặp nhất được dân văn phòng copy và áp dụng hàng ngày",
+    "viewAll": "Xem tất cả giải pháp",
+    "deptBadge": "Khám phá theo phòng ban",
+    "deptTitle": "Giải Quyết Đúng Nỗi Đau Từng Nghiệp Vụ",
+    "deptSubtitle": "Dù bạn làm kế toán, nhân sự, marketing hay kinh doanh, luôn có quy trình AI tối ưu sẵn",
+    "solutionCount": "{count} giải pháp",
+    "howItWorksTag": "Quy trình 30 giây",
+    "howItWorksTitle": "Cách Dùng OfficeAI Hub Để Tiết Kiệm Thời Gian",
+    "howItWorksSubtitle": "Không cần học lý thuyết phức tạp, bạn chỉ cần 3 bước đơn giản để giải quyết công việc",
+    "step1Title": "Chọn vấn đề đang gặp",
+    "step1Desc": "Tìm kiếm bài toán bạn cần xử lý (ví dụ: viết hàm Excel, email đòi nợ, tóm tắt biên bản họp).",
+    "step2Title": "Điền các thông số riêng",
+    "step2Desc": "Tùy biến tên công ty, số tiền, giọng điệu bằng form tương tác. Prompt tự động ráp hoàn chỉnh.",
+    "step3Title": "Copy 1-Click & Áp dụng",
+    "step3Desc": "Dán vào ChatGPT/Claude/Gemini hoặc mở trực tiếp để nhận kết quả chuẩn xác 100%.",
+    "ctaTitle": "Sẵn sàng tăng x3 năng suất làm việc của bạn?",
+    "ctaSubtitle": "Khám phá kho cẩm nang giải pháp và bắt đầu tự động hóa các công việc lặp lại ngay hôm nay.",
+    "ctaButton": "Bắt đầu khám phá tất cả giải pháp"
+  },
+  "Solutions": {
+    "eyebrow": "Thư viện giải pháp toàn diện",
+    "title": "Cẩm Nang Ứng Dụng AI Cho Văn Phòng",
+    "subtitle": "Tìm kiếm và chọn tình huống bạn cần xử lý. Tùy biến prompt chuẩn hóa trong 30 giây để gia tăng hiệu suất.",
+    "resultCount": "Tìm thấy <bold>{count}</bold> giải pháp phù hợp",
+    "emptyTitle": "Không tìm thấy giải pháp nào phù hợp",
+    "emptyDesc": "Hãy thử tìm bằng từ khóa khác (ví dụ: \"Excel\", \"Nhắc nợ\", \"Biên bản\") hoặc xóa bớt các điều kiện lọc.",
+    "emptyReset": "Xóa bộ lọc & Xem tất cả",
+    "loading": "Đang tải thư viện giải pháp..."
+  },
+  "Filter": {
+    "searchPlaceholder": "Tìm theo vấn đề (Ví dụ: Hàm Excel, Soạn email nhắc nợ, Tóm tắt họp, Viết JD...)",
+    "deptLabel": "Theo phòng ban / Nghiệp vụ",
+    "allDepts": "Tất cả phòng ban",
+    "toolLabel": "Công cụ AI",
+    "difficultyLabel": "Độ khó",
+    "allOption": "Tất cả",
+    "difficulty": {
+      "beginner": "Cơ bản",
+      "intermediate": "Trung cấp",
+      "advanced": "Nâng cao"
+    },
+    "resetAll": "Xóa tất cả bộ lọc"
+  },
+  "Card": {
+    "bookmarkAdd": "Lưu vào yêu thích",
+    "bookmarkRemove": "Bỏ lưu yêu thích",
+    "copySample": "Copy mẫu",
+    "copied": "Đã copy",
+    "copyTitle": "Sao chép mẫu prompt nhanh",
+    "details": "Chi tiết"
+  },
+  "SolutionDetail": {
+    "backToList": "Quay lại danh sách giải pháp",
+    "breadcrumbHome": "Trang chủ",
+    "breadcrumbSolutions": "Giải pháp",
+    "toolPrefix": "Công cụ: {tool}",
+    "difficultyPrefix": "Độ khó: {difficulty}",
+    "timePrefix": "Thời gian: {time}",
+    "benefitsTitle": "Lợi ích đạt được khi áp dụng:",
+    "step1Heading": "Bước 1: Tùy Biến Prompt Hoàn Chỉnh Của Riêng Bạn",
+    "step2Heading": "Bước 2: Hướng Dẫn Quy Trình Thực Hiện & Kiểm Chứng",
+    "relatedHeading": "Các giải pháp liên quan trong ngành {category}"
+  },
+  "PromptBuilder": {
+    "title": "Bộ Tùy Biến Prompt Thông Minh",
+    "subtitle": "Điền các thông số bên dưới để tự động tạo prompt chuẩn hóa cao nhất",
+    "reset": "Đặt lại mặc định",
+    "resetTitle": "Khôi phục giá trị mặc định",
+    "customParams": "Các thông số tùy chỉnh",
+    "outputLangLabel": "Ngôn ngữ AI trả lời",
+    "outputLangVi": "Tiếng Việt",
+    "outputLangEn": "English",
+    "outputLangZh": "中文",
+    "livePreview": "Live Prompt Preview",
+    "charCount": "{count} ký tự",
+    "copied": "Đã sao chép vào bộ nhớ tạm!",
+    "copyButton": "Sao chép Prompt hoàn chỉnh (1-Click)",
+    "quickOpen": "Mở nhanh trong:"
+  },
+  "StepByStep": {
+    "heading": "Quy trình thực hiện chuẩn từng bước",
+    "progress": "Tiến độ: {percent}% ({done}/{total} bước)",
+    "markDone": "Hoàn thành bước",
+    "unmark": "Bỏ chọn",
+    "stepLabel": "Bước {number}",
+    "proTip": "Mẹo thực chiến: ",
+    "beforeAfterHeading": "Hiệu quả thực tế (So sánh Trước & Sau khi dùng AI)",
+    "contextLabel": "Tình huống: {context}",
+    "beforeBadge": "Cách làm truyền thống (Trước AI)",
+    "afterBadge": "Khi áp dụng OfficeAI Hub (Sau AI)",
+    "mistakesHeading": "Những sai lầm phổ biến cần tránh"
+  },
+  "Library": {
+    "eyebrow": "Không gian lưu trữ cá nhân",
+    "title": "Kho Giải Pháp & Prompt Đã Lưu",
+    "subtitle": "Nơi tập hợp các công thức và quy trình làm việc thường dùng của bạn",
+    "exportAll": "Xuất toàn bộ Prompt",
+    "copiedAll": "Đã sao chép tất cả prompt!",
+    "clearAllTitle": "Xóa tất cả",
+    "clearConfirm": "Bạn có chắc chắn muốn xóa toàn bộ danh sách giải pháp đã lưu?",
+    "loading": "Đang tải kho lưu trữ...",
+    "emptyTitle": "Bạn chưa lưu giải pháp nào",
+    "emptyDesc": "Khi duyệt các tình huống văn phòng, hãy bấm vào biểu tượng Bookmark để lưu lại những prompt tâm đắc và truy cập nhanh bất cứ lúc nào.",
+    "emptyCta": "Khám phá thư viện giải pháp",
+    "searchPlaceholder": "Tìm kiếm trong danh sách đã lưu..."
+  },
+  "Chatbox": {
+    "openAria": "Mở trợ lý hướng dẫn",
+    "toggleText": "Hỏi cách dùng web",
+    "assistantName": "Trợ Lý OfficeAI",
+    "statusOnline": "Sẵn sàng giải đáp 24/7",
+    "resetTitle": "Làm mới trò chuyện",
+    "closeTitle": "Đóng chatbox",
+    "welcome": "Xin chào! 👋 Mình là **Trợ lý OfficeAI**. Bạn có thắc mắc gì về cách sử dụng các tính năng trên website không? Bạn có thể chọn câu hỏi nhanh bên dưới hoặc tự gõ câu hỏi nhé!",
+    "resetMessage": "Cuộc trò chuyện đã được làm mới. Bạn muốn tìm hiểu về tính năng nào của OfficeAI Hub?",
+    "justNow": "Vừa xong",
+    "typing": "Trợ lý đang suy nghĩ...",
+    "inputPlaceholder": "Hỏi về cách dùng tính năng...",
+    "fallback": "Cảm ơn bạn đã hỏi! Với câu hỏi này, bạn có thể tham khảo mục **\"Tất cả giải pháp\"** trên thanh menu để duyệt qua các tình huống văn phòng thực tế, hoặc thử một trong các chủ đề phổ biến: **Hàm Excel**, **Dynamic Prompt Builder**, **Lưu Bookmark**, hay **Email nhắc công nợ** nhé! 😊"
+  }
+}

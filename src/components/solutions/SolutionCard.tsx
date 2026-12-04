@@ -1,18 +1,17 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/routing';
 import { UseCase } from '@/types';
 import { useBookmarks } from '@/lib/storage/bookmarkStore';
 import { copyToClipboard } from '@/lib/utils';
-import { 
-  Bookmark, 
-  Copy, 
-  Check, 
-  Clock, 
-  ArrowUpRight, 
-  Layers,
-  Sparkles
+import {
+  Bookmark,
+  Copy,
+  Check,
+  Clock,
+  ArrowUpRight,
 } from 'lucide-react';
 
 interface SolutionCardProps {
@@ -20,6 +19,7 @@ interface SolutionCardProps {
 }
 
 export function SolutionCard({ useCase }: SolutionCardProps) {
+  const t = useTranslations('Card');
   const { bookmarks, toggle } = useBookmarks();
   const [copied, setCopied] = useState(false);
   const isSaved = bookmarks.includes(useCase.id);
@@ -27,7 +27,6 @@ export function SolutionCard({ useCase }: SolutionCardProps) {
   const handleQuickCopy = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    // Copy sample output or default compiled prompt
     const defaultPrompt = useCase.promptTemplate.templateText;
     const success = await copyToClipboard(defaultPrompt);
     if (success) {
@@ -63,7 +62,7 @@ export function SolutionCard({ useCase }: SolutionCardProps) {
                 ? 'text-emerald-600 bg-emerald-50 hover:bg-emerald-100'
                 : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'
             }`}
-            title={isSaved ? 'Bỏ lưu yêu thích' : 'Lưu vào yêu thích'}
+            title={isSaved ? t('bookmarkRemove') : t('bookmarkAdd')}
           >
             <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-emerald-500' : ''}`} />
           </button>
@@ -106,15 +105,15 @@ export function SolutionCard({ useCase }: SolutionCardProps) {
                 ? 'bg-emerald-600 text-white'
                 : 'bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-300'
             }`}
-            title="Sao chép mẫu prompt nhanh"
+            title={t('copyTitle')}
           >
             {copied ? (
               <>
-                <Check className="w-3 h-3" /> Đã copy
+                <Check className="w-3 h-3" /> {t('copied')}
               </>
             ) : (
               <>
-                <Copy className="w-3 h-3 text-slate-400" /> Copy mẫu
+                <Copy className="w-3 h-3 text-slate-400" /> {t('copySample')}
               </>
             )}
           </button>
@@ -123,7 +122,7 @@ export function SolutionCard({ useCase }: SolutionCardProps) {
             href={`/solutions/${useCase.slug}`}
             className="inline-flex items-center gap-1 font-semibold text-emerald-600 hover:text-emerald-700 px-2 py-1"
           >
-            Chi tiết <ArrowUpRight className="w-3.5 h-3.5" />
+            {t('details')} <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
