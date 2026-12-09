@@ -23,7 +23,10 @@ import {
   ExternalLink,
 } from 'lucide-react';
 
+import { notFound } from 'next/navigation';
+
 export default function AdminDashboardPage() {
+  notFound();
   const locale = useLocale();
   const t = useTranslations('Admin');
   const useCases = useMemo(() => getLocalizedUseCases(locale as Locale), [locale]);

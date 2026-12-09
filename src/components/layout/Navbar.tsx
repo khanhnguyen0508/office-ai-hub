@@ -32,7 +32,6 @@ export function Navbar() {
     { href: '/', label: t('home'), icon: Compass },
     { href: '/solutions', label: t('solutions'), icon: LayoutGrid },
     { href: '/library', label: t('library'), icon: Bookmark, badge: isLoaded ? count : 0 },
-    { href: '/admin', label: t('admin'), icon: ShieldCheck },
   ];
 
   return (
