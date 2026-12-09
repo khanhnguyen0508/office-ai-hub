@@ -11,6 +11,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { routing, Locale } from '@/i18n/routing';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
 import { CommandPalette } from '@/components/search/CommandPalette';
+import { ServiceWorkerRegister } from '@/components/pwa/ServiceWorkerRegister';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -28,6 +29,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'Metadata' });
 
   return {
+    metadataBase: new URL('https://office-ai-hub-amber.vercel.app'),
     title: t('title'),
     description: t('description'),
     keywords: t('keywords').split(',').map((k) => k.trim()),
@@ -65,6 +67,7 @@ export default async function LocaleLayout({
             <Footer />
             <HelperChatbox />
             <CommandPalette />
+            <ServiceWorkerRegister />
           </ThemeProvider>
         </NextIntlClientProvider>
         <Analytics />
