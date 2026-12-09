@@ -12,7 +12,8 @@
     "ctaDesktop": "Khám phá giải pháp",
     "ctaMobile": "Khám phá giải pháp ngay",
     "openMenu": "Menu",
-    "languageLabel": "Ngôn ngữ"
+    "languageLabel": "Ngôn ngữ",
+    "admin": "Quản trị"
   },
   "Footer": {
     "description": "Nền tảng cẩm nang và công cụ thực chiến 100% chuyên sâu vào năng suất văn phòng, giúp người đi làm tự động hóa các tác vụ lặp lại và gia tăng x3 hiệu suất mỗi ngày.",
@@ -128,7 +129,8 @@
     "charCount": "{count} ký tự",
     "copied": "Đã sao chép vào bộ nhớ tạm!",
     "copyButton": "Sao chép Prompt hoàn chỉnh (1-Click)",
-    "quickOpen": "Mở nhanh trong:"
+    "quickOpen": "Mở nhanh trong:",
+    "exportLabel": "Xuất file:"
   },
   "StepByStep": {
     "heading": "Quy trình thực hiện chuẩn từng bước",
@@ -170,5 +172,25 @@
     "typing": "Trợ lý đang suy nghĩ...",
     "inputPlaceholder": "Hỏi về cách dùng tính năng...",
     "fallback": "Cảm ơn bạn đã hỏi! Với câu hỏi này, bạn có thể tham khảo mục **\"Tất cả giải pháp\"** trên thanh menu để duyệt qua các tình huống văn phòng thực tế, hoặc thử một trong các chủ đề phổ biến: **Hàm Excel**, **Dynamic Prompt Builder**, **Lưu Bookmark**, hay **Email nhắc công nợ** nhé! 😊"
+  },
+  "CommandPalette": {
+    "placeholder": "Tìm nhanh giải pháp AI, phòng ban hoặc công cụ (ChatGPT, Claude...)...",
+    "noResults": "Không tìm thấy giải pháp phù hợp.",
+    "hintNavigate": "Dùng phím mũi tên ↑↓ để chọn, Enter để mở"
+  },
+  "Admin": {
+    "title": "Bảng điều khiển Quản trị & Phân tích",
+    "subtitle": "Theo dõi lượt sử dụng prompt, quản lý kho giải pháp và duyệt đóng góp cộng đồng.",
+    "totalUseCases": "Tổng giải pháp",
+    "totalCopies": "Lượt Copy Prompt",
+    "totalExports": "Lượt Xuất File",
+    "pendingSubmissions": "Chờ duyệt",
+    "submissionsTitle": "Đóng góp từ cộng đồng",
+    "approve": "Duyệt",
+    "reject": "Từ chối",
+    "topUseCases": "Top giải pháp được dùng nhiều",
+    "manageUseCases": "Quản lý kho giải pháp",
+    "searchPlaceholder": "Lọc giải pháp...",
+    "view": "Xem"
   }
 }

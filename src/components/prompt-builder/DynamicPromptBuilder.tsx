@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Locale } from '@/i18n/routing';
 import { PromptVariable } from '@/types';
 import { copyToClipboard } from '@/lib/utils';
+import { downloadPromptFile, buildNotionMarkdown, ExportFormat } from '@/lib/exportPrompt';
+import { trackUseCaseEvent } from '@/lib/storage/analyticsStore';
 import confetti from 'canvas-confetti';
 import {
   Copy,
@@ -16,6 +18,8 @@ import {
   Bot,
   Share2,
   Languages,
+  Download,
+  FileText,
 } from 'lucide-react';
 
 interface DynamicPromptBuilderProps {
@@ -23,6 +27,8 @@ interface DynamicPromptBuilderProps {
   variables: PromptVariable[];
   targetTool?: string;
   useCaseTitle: string;
+  useCaseId?: string;
+  category?: string;
 }
 
 const OUTPUT_LANGUAGE_DIRECTIVES: Record<Locale, string> = {
@@ -34,6 +40,10 @@ const OUTPUT_LANGUAGE_DIRECTIVES: Record<Locale, string> = {
 export function DynamicPromptBuilder({
   templateText,
   variables,
+  targetTool,
+  useCaseTitle,
+  useCaseId,
+  category,
 }: DynamicPromptBuilderProps) {
   const pageLocale = useLocale() as Locale;
   const t = useTranslations('PromptBuilder');
@@ -126,6 +136,7 @@ export function DynamicPromptBuilder({
   const handleCopy = async () => {
     const success = await copyToClipboard(compiledPrompt);
     if (success) {
+      if (useCaseId) trackUseCaseEvent(useCaseId, 'copies');
       setCopied(true);
       try {
         confetti({
@@ -138,6 +149,32 @@ export function DynamicPromptBuilder({
         // ignore in non-browser env
       }
       setTimeout(() => setCopied(false), 2500);
+    }
+  };
+
+  const buildExportPayload = () => ({
+    id: useCaseId || 'custom-prompt',
+    title: useCaseTitle,
+    category: category || 'office',
+    aiTools: targetTool ? [targetTool] : ['ChatGPT', 'Claude', 'Gemini'],
+    variables: Object.fromEntries(
+      Object.entries(formValues).map(([k, v]) => [k, String(v)])
+    ),
+    compiledPrompt,
+  });
+
+  const handleExportFile = (format: ExportFormat) => {
+    downloadPromptFile(buildExportPayload(), format);
+    if (useCaseId) trackUseCaseEvent(useCaseId, 'exports');
+  };
+
+  const handleCopyNotion = async () => {
+    const md = buildNotionMarkdown(buildExportPayload());
+    const ok = await copyToClipboard(md);
+    if (ok) {
+      if (useCaseId) trackUseCaseEvent(useCaseId, 'exports');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     }
   };
 
@@ -319,6 +356,32 @@ export function DynamicPromptBuilder({
                 </>
               )}
             </button>
+
+            {/* Export Multi-format */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                <Download className="w-3.5 h-3.5 text-slate-400" /> {t('exportLabel')}
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(['md', 'txt', 'json'] as ExportFormat[]).map((fmt) => (
+                  <button
+                    key={fmt}
+                    type="button"
+                    onClick={() => handleExportFile(fmt)}
+                    className="inline-flex items-center gap-1 text-xs px-2.5 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-slate-700 dark:text-slate-200 rounded-lg transition-colors font-medium uppercase"
+                  >
+                    .{fmt}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={handleCopyNotion}
+                  className="inline-flex items-center gap-1 text-xs px-2.5 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-slate-700 dark:text-slate-200 rounded-lg transition-colors font-medium"
+                >
+                  <FileText className="w-3 h-3 text-emerald-500" /> Notion / Docs
+                </button>
+              </div>
+            </div>
 
             {/* Quick Open in External AI */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">

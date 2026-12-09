@@ -5,6 +5,8 @@ import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
 import { useBookmarks } from '@/lib/storage/bookmarkStore';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
+import { useTheme } from '@/components/theme/ThemeProvider';
+import { OPEN_COMMAND_PALETTE_EVENT } from '@/components/search/CommandPalette';
 import {
   Sparkles,
   Bookmark,
@@ -13,22 +15,28 @@ import {
   Menu,
   X,
   Zap,
+  Search,
+  Sun,
+  Moon,
+  ShieldCheck,
 } from 'lucide-react';
 
 export function Navbar() {
   const pathname = usePathname();
   const t = useTranslations('Navbar');
   const { count, isLoaded } = useBookmarks();
+  const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
     { href: '/', label: t('home'), icon: Compass },
     { href: '/solutions', label: t('solutions'), icon: LayoutGrid },
     { href: '/library', label: t('library'), icon: Bookmark, badge: isLoaded ? count : 0 },
+    { href: '/admin', label: t('admin'), icon: ShieldCheck },
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-100 transition-all">
+    <header className="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Brand Logo */}
@@ -74,7 +82,26 @@ export function Navbar() {
           </nav>
 
           {/* CTA Right Button + Language Switcher */}
-          <div className="hidden sm:flex items-center gap-2.5">
+          <div className="hidden sm:flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT))}
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              title="Ctrl+K"
+            >
+              <Search className="w-3.5 h-3.5" />
+              <kbd className="hidden lg:inline-block font-mono text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                Ctrl K
+              </kbd>
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              aria-label="Toggle theme"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+            </button>
             <LanguageSwitcher compact />
             <Link
               href="/solutions"

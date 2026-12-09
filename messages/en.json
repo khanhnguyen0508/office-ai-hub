@@ -12,7 +12,8 @@
     "ctaDesktop": "Explore Solutions",
     "ctaMobile": "Explore All Solutions",
     "openMenu": "Menu",
-    "languageLabel": "Language"
+    "languageLabel": "Language",
+    "admin": "Admin"
   },
   "Footer": {
     "description": "A 100% practical AI handbook and toolkit dedicated to office productivity, helping professionals automate repetitive tasks and 3x their daily output.",
@@ -128,7 +129,8 @@
     "charCount": "{count} chars",
     "copied": "Copied to clipboard!",
     "copyButton": "Copy Complete Prompt (1-Click)",
-    "quickOpen": "Quick open in:"
+    "quickOpen": "Quick open in:",
+    "exportLabel": "Export:"
   },
   "StepByStep": {
     "heading": "Step-by-Step Execution Guide",
@@ -170,5 +172,25 @@
     "typing": "Assistant is thinking...",
     "inputPlaceholder": "Ask how to use a feature...",
     "fallback": "Thanks for asking! You can browse **\"All Solutions\"** in the top menu to explore real office scenarios, or try popular topics like **Excel Formulas**, **Dynamic Prompt Builder**, **Bookmarks**, or **Payment Reminder Emails**! 😊"
+  },
+  "CommandPalette": {
+    "placeholder": "Quick search AI solutions, departments, or tools (ChatGPT, Claude...)...",
+    "noResults": "No matching solutions found.",
+    "hintNavigate": "Use ↑↓ arrows to navigate, Enter to open"
+  },
+  "Admin": {
+    "title": "Admin & Analytics Dashboard",
+    "subtitle": "Track prompt usage, manage solution library, and moderate community submissions.",
+    "totalUseCases": "Total Solutions",
+    "totalCopies": "Prompt Copies",
+    "totalExports": "File Exports",
+    "pendingSubmissions": "Pending Review",
+    "submissionsTitle": "Community Submissions",
+    "approve": "Approve",
+    "reject": "Reject",
+    "topUseCases": "Top Used Solutions",
+    "manageUseCases": "Manage Solutions",
+    "searchPlaceholder": "Filter solutions...",
+    "view": "View"
   }
 }

@@ -12,7 +12,8 @@
     "ctaDesktop": "探索方案",
     "ctaMobile": "立即探索全部方案",
     "openMenu": "菜单",
-    "languageLabel": "语言"
+    "languageLabel": "语言",
+    "admin": "管理后台"
   },
   "Footer": {
     "description": "100% 专注于办公效率的 AI 实战手册与工具平台，帮助职场人士自动化重复性工作，每天提升 3 倍工作效率。",
@@ -128,7 +129,8 @@
     "charCount": "{count} 字符",
     "copied": "已复制到剪贴板！",
     "copyButton": "一键复制完整提示词",
-    "quickOpen": "快速在以下工具打开："
+    "quickOpen": "快速在以下工具打开：",
+    "exportLabel": "导出:"
   },
   "StepByStep": {
     "heading": "标准分步执行流程",
@@ -170,5 +172,25 @@
     "typing": "小助手正在思考...",
     "inputPlaceholder": "询问功能使用方法...",
     "fallback": "感谢您的提问！您可以点击顶部菜单的 **“全部方案”** 浏览真实办公场景，或尝试热门主题：**Excel 公式**、**动态提示词生成器**、**收藏功能** 或 **催款邮件** 哦！😊"
+  },
+  "CommandPalette": {
+    "placeholder": "快速搜索 AI 方案、部门或工具 (ChatGPT, Claude...)...",
+    "noResults": "未找到匹配的方案。",
+    "hintNavigate": "使用 ↑↓ 方向键选择，Enter 打开"
+  },
+  "Admin": {
+    "title": "管理与数据分析后台",
+    "subtitle": "追踪提示词使用情况、管理方案库并审核社区提交。",
+    "totalUseCases": "方案总数",
+    "totalCopies": "复制次数",
+    "totalExports": "导出次数",
+    "pendingSubmissions": "待审核",
+    "submissionsTitle": "社区提交",
+    "approve": "通过",
+    "reject": "拒绝",
+    "topUseCases": "热门使用方案",
+    "manageUseCases": "管理方案库",
+    "searchPlaceholder": "筛选方案...",
+    "view": "查看"
   }
 }

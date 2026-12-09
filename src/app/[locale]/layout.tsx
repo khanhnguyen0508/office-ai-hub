@@ -9,6 +9,8 @@ import { HelperChatbox } from '@/components/chatbox/HelperChatbox';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { routing, Locale } from '@/i18n/routing';
+import { ThemeProvider } from '@/components/theme/ThemeProvider';
+import { CommandPalette } from '@/components/search/CommandPalette';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -54,13 +56,16 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className="scroll-smooth">
-      <body className="min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-white">
+    <html lang={locale} className="scroll-smooth" suppressHydrationWarning>
+      <body className="min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-white bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors">
         <NextIntlClientProvider messages={messages}>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <HelperChatbox />
+          <ThemeProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <HelperChatbox />
+            <CommandPalette />
+          </ThemeProvider>
         </NextIntlClientProvider>
         <Analytics />
         <SpeedInsights />
