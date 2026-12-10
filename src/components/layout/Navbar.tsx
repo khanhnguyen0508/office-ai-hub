@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
 import { useBookmarks } from '@/lib/storage/bookmarkStore';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
+import AuthStatusButton from './AuthStatusButton';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import { OPEN_COMMAND_PALETTE_EVENT } from '@/components/search/CommandPalette';
 import {
@@ -102,6 +103,7 @@ export function Navbar() {
               {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
             </button>
             <LanguageSwitcher compact />
+            <AuthStatusButton />
             <Link
               href="/solutions"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm hover:shadow-md hover:shadow-emerald-500/20 transition-all active:scale-[0.98]"
@@ -168,11 +170,12 @@ export function Navbar() {
               </Link>
             );
           })}
-          <div className="pt-2">
+          <div className="pt-2 flex items-center justify-between gap-2">
+            <AuthStatusButton />
             <Link
               href="/solutions"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 text-white"
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 text-white"
             >
               <Zap className="w-4 h-4" />
               {t('ctaMobile')}
