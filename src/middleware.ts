@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing, Locale } from './i18n/routing';
+import { handleSupabaseSession } from './lib/supabase/middleware';
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -225,7 +226,7 @@ function render429Html(locale: Locale): string {
 </html>`;
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Skip static assets and internal Next.js requests to save resources
@@ -252,7 +253,7 @@ export function middleware(request: NextRequest) {
     const response = intlMiddleware(request);
     response.headers.set('X-RateLimit-Limit', String(MAX_REQUESTS));
     response.headers.set('X-RateLimit-Remaining', String(MAX_REQUESTS - 1));
-    return response;
+    return handleSupabaseSession(request, response);
   }
 
   record.count += 1;
@@ -275,7 +276,7 @@ export function middleware(request: NextRequest) {
   const response = intlMiddleware(request);
   response.headers.set('X-RateLimit-Limit', String(MAX_REQUESTS));
   response.headers.set('X-RateLimit-Remaining', String(MAX_REQUESTS - record.count));
-  return response;
+  return handleSupabaseSession(request, response);
 }
 
 export const config = {
