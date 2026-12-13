@@ -58,12 +58,18 @@
 - Tìm kiếm tức thì, tự động lưu trạng thái vào URL Query Params để dễ dàng chia sẻ liên kết.
 
 ### 4. 💖 Hybrid Bookmarks & My Library (Kho Yêu Thích Cá Nhân)
-- Lưu trữ qua `localStorage` không cần đăng nhập rườm rà.
+- Lưu trữ qua `localStorage` kết hợp đồng bộ API (`/api/bookmarks`) khi đăng nhập.
 - Huy hiệu hiển thị số lượng giải pháp đã lưu theo thời gian thực trên thanh điều hướng.
 - Quản lý danh sách, tìm kiếm trong kho cá nhân và tính năng **"Xuất toàn bộ Prompt"** chỉ bằng một chạm.
 
-### 5. 🛡️ Security & Performance Ready
-- Tích hợp sẵn bộ HTTP Security Headers chuẩn bảo mật: `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`.
+### 5. 🌐 Đa Ngôn Ngữ (i18n), PWA, Chatbox & Admin
+- **Đa ngôn ngữ (`next-intl`):** Hỗ trợ chuyển đổi ngôn ngữ (`vi`, `en`, `zh`) qua `LanguageSwitcher`.
+- **Trợ lý & Tìm kiếm nhanh:** Tích hợp `HelperChatbox` và `CommandPalette` (tìm kiếm nhanh giải pháp).
+- **Xác thực & Quản trị:** Hỗ trợ đăng nhập (`/[locale]/login`), gửi đóng góp giải pháp (`/api/submissions`) và trang quản trị (`/[locale]/admin`).
+- **PWA Ready:** Tích hợp `manifest.ts` và `ServiceWorkerRegister`.
+
+### 6. 🛡️ Security & Performance Ready
+- Tích hợp sẵn bộ HTTP Security Headers chuẩn bảo mật: `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Permissions-Policy`, và `Content-Security-Policy`.
 - Tích hợp sẵn `@vercel/analytics` và `@vercel/speed-insights` đo lường lưu lượng khách truy cập và hiệu năng thực tế.
 - File cấu hình cơ sở dữ liệu Supabase PostgreSQL kèm Row Level Security (RLS) tại `supabase/schema.sql`.
 
