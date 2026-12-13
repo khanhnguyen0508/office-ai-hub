@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { useRouter, Link } from '@/i18n/routing';
+import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import {
   BarChart3,
   CheckCircle2,
@@ -11,6 +13,7 @@ import {
   FileCheck2,
   Layers,
   Shield,
+  ShieldAlert,
   RefreshCw,
 } from 'lucide-react';
 
@@ -50,6 +53,8 @@ interface UserProfileRow {
 }
 
 export default function AdminDashboardPage() {
+  const router = useRouter();
+  const [authStatus, setAuthStatus] = useState<'checking' | 'authorized' | 'forbidden'>('checking');
   const [activeTab, setActiveTab] = useState<TabKey>('analytics');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -88,8 +93,39 @@ export default function AdminDashboardPage() {
   }, []);
 
   useEffect(() => {
-    fetchAllData();
-  }, [fetchAllData]);
+    const checkAccessAndLoad = async () => {
+      if (!isSupabaseConfigured()) {
+        setAuthStatus('forbidden');
+        return;
+      }
+
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (!user) {
+        router.replace('/login?next=/admin');
+        return;
+      }
+
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', user.id)
+        .single();
+
+      if (profile?.role !== 'admin') {
+        setAuthStatus('forbidden');
+        return;
+      }
+
+      setAuthStatus('authorized');
+      fetchAllData();
+    };
+
+    checkAccessAndLoad();
+  }, [fetchAllData, router]);
 
   const handleSubmissionStatus = async (
     id: string,
@@ -165,6 +201,36 @@ export default function AdminDashboardPage() {
     { key: 'use-cases', label: `Use Cases (${useCases.length})`, icon: Layers },
     { key: 'users', label: `Users (${users.length})`, icon: Users },
   ];
+
+  if (authStatus === 'checking') {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-sm text-slate-500 dark:text-slate-400">
+        Đang kiểm tra quyền truy cập...
+      </div>
+    );
+  }
+
+  if (authStatus === 'forbidden') {
+    return (
+      <div className="max-w-lg mx-auto px-4 py-16 text-center">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 mb-4">
+          <ShieldAlert className="w-7 h-7" />
+        </div>
+        <h1 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+          Không có quyền truy cập (403)
+        </h1>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+          Trang này chỉ dành cho tài khoản quản trị viên (Admin).
+        </p>
+        <Link
+          href="/"
+          className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition-colors"
+        >
+          Quay về trang chủ
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
