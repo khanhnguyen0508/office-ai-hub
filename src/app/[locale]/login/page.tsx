@@ -1,14 +1,16 @@
 'use client';
 
 import React, { Suspense, useState } from 'react';
+import { useLocale } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { Lock, Mail, LogIn, UserPlus, AlertCircle } from 'lucide-react';
 
 function LoginForm() {
+  const locale = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const nextPath = searchParams.get('next') || '/vi';
+  const nextPath = searchParams.get('next') || `/${locale}`;
   const urlError = searchParams.get('error');
 
   const [mode, setMode] = useState<'login' | 'register'>('login');
