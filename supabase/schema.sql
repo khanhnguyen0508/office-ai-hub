@@ -195,3 +195,31 @@ CREATE POLICY "Anyone can insert analytics events"
 CREATE POLICY "Admins can view analytics events"
   ON public.analytics_events FOR SELECT
   USING (public.is_admin());
+
+-- ==========================================
+-- 8. Bảng Trending Prompts (Prompt vui vẻ / hot)
+-- ==========================================
+CREATE TABLE IF NOT EXISTS public.trending_prompts (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  description TEXT NOT NULL,
+  prompt_text TEXT NOT NULL,
+  tags TEXT[] DEFAULT '{}',
+  target_tool VARCHAR(50) DEFAULT 'ChatGPT',
+  source_url TEXT,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'published', 'rejected')),
+  likes_count INT DEFAULT 0,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+ALTER TABLE public.trending_prompts ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Published trending prompts are viewable by everyone"
+  ON public.trending_prompts FOR SELECT
+  USING (status = 'published' OR public.is_admin());
+
+CREATE POLICY "Admins can manage all trending prompts"
+  ON public.trending_prompts FOR ALL
+  USING (public.is_admin())
+  WITH CHECK (public.is_admin());
