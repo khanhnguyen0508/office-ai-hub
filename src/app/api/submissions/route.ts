@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient, getCurrentUserWithRole } from '@/lib/supabase/server';
 import { requireAdmin } from '@/lib/supabase/api-auth';
+import { rateLimit } from '@/lib/rateLimit';
 
 export async function GET() {
   const { errorResponse } = await requireAdmin();
@@ -27,6 +28,9 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const limited = rateLimit(request, 'submissions', 5, 60 * 1000);
+  if (limited) return limited;
+
   const supabase = await createClient();
   if (!supabase) {
     return NextResponse.json(

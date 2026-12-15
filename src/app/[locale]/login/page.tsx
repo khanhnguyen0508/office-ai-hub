@@ -1,13 +1,14 @@
 'use client';
 
 import React, { Suspense, useState } from 'react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { Lock, Mail, LogIn, UserPlus, AlertCircle } from 'lucide-react';
 
 function LoginForm() {
   const locale = useLocale();
+  const t = useTranslations('Login');
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = searchParams.get('next') || `/${locale}`;
@@ -20,9 +21,9 @@ function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(
     urlError === 'supabase_not_configured'
-      ? 'Supabase chưa được cấu hình trong .env.local'
+      ? t('supabaseNotConfigured')
       : urlError
-      ? 'Đăng nhập thất bại. Vui lòng thử lại.'
+      ? t('authFailed')
       : null
   );
   const [message, setMessage] = useState<string | null>(null);
@@ -30,7 +31,7 @@ function LoginForm() {
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isSupabaseConfigured()) {
-      setError('Supabase chưa được cấu hình. Vui lòng thêm biến môi trường vào .env.local.');
+      setError(t('supabaseNotConfigured'));
       return;
     }
 
@@ -57,10 +58,10 @@ function LoginForm() {
           },
         });
         if (signUpError) throw signUpError;
-        setMessage('Đăng ký thành công! Vui lòng kiểm tra email để xác nhận tài khoản.');
+        setMessage(t('signUpSuccess'));
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Có lỗi xảy ra');
+      setError(err instanceof Error ? err.message : t('genericError'));
     } finally {
       setLoading(false);
     }
@@ -68,7 +69,7 @@ function LoginForm() {
 
   const handleGoogleLogin = async () => {
     if (!isSupabaseConfigured()) {
-      setError('Supabase chưa được cấu hình. Vui lòng thêm biến môi trường vào .env.local.');
+      setError(t('supabaseNotConfigured'));
       return;
     }
 
@@ -86,7 +87,7 @@ function LoginForm() {
       });
       if (oauthError) throw oauthError;
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Không thể đăng nhập bằng Google');
+      setError(err instanceof Error ? err.message : t('googleError'));
       setLoading(false);
     }
   };
@@ -96,10 +97,10 @@ function LoginForm() {
       <div className="w-full max-w-md rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 shadow-sm">
         <div className="text-center mb-6">
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-            {mode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản'}
+            {mode === 'login' ? t('signInTitle') : t('signUpTitle')}
           </h1>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-            OfficeAI Hub Backend &amp; Auth
+            {t('subtitle')}
           </p>
         </div>
 
@@ -120,7 +121,7 @@ function LoginForm() {
           {mode === 'register' && (
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Họ và tên
+                {t('fullName')}
               </label>
               <input
                 type="text"
@@ -128,14 +129,14 @@ function LoginForm() {
                 onChange={(e) => setFullName(e.target.value)}
                 required
                 className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="Nguyễn Văn A"
+                placeholder={t('fullNamePlaceholder')}
               />
             </div>
           )}
 
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Email
+              {t('email')}
             </label>
             <div className="relative">
               <Mail className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
@@ -152,7 +153,7 @@ function LoginForm() {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Mật khẩu
+              {t('password')}
             </label>
             <div className="relative">
               <Lock className="w-4 h-4 absolute left-3 top-2.5 text-gray-400" />
@@ -163,7 +164,7 @@ function LoginForm() {
                 required
                 minLength={6}
                 className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="••••••••"
+                placeholder={t('passwordPlaceholder')}
               />
             </div>
           </div>
@@ -176,12 +177,12 @@ function LoginForm() {
             {mode === 'login' ? (
               <>
                 <LogIn className="w-4 h-4" />
-                {loading ? 'Đang đăng nhập...' : 'Đăng nhập'}
+                {loading ? t('signingIn') : t('signIn')}
               </>
             ) : (
               <>
                 <UserPlus className="w-4 h-4" />
-                {loading ? 'Đang tạo tài khoản...' : 'Đăng ký'}
+                {loading ? t('signingUp') : t('signUp')}
               </>
             )}
           </button>
@@ -189,7 +190,7 @@ function LoginForm() {
 
         <div className="my-5 flex items-center gap-3">
           <div className="h-px flex-1 bg-gray-200 dark:bg-gray-800" />
-          <span className="text-xs text-gray-400">HOẶC</span>
+          <span className="text-xs text-gray-400">{t('orDivider')}</span>
           <div className="h-px flex-1 bg-gray-200 dark:bg-gray-800" />
         </div>
 
@@ -199,11 +200,11 @@ function LoginForm() {
           disabled={loading}
           className="w-full rounded-lg border border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 transition-colors"
         >
-          Tiếp tục với Google
+          {t('googleContinue')}
         </button>
 
         <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
-          {mode === 'login' ? 'Chưa có tài khoản?' : 'Đã có tài khoản?'}{' '}
+          {mode === 'login' ? t('noAccount') : t('hasAccount')}{' '}
           <button
             type="button"
             onClick={() => {
@@ -213,7 +214,7 @@ function LoginForm() {
             }}
             className="text-blue-600 hover:underline font-medium"
           >
-            {mode === 'login' ? 'Đăng ký ngay' : 'Đăng nhập'}
+            {mode === 'login' ? t('switchToSignUp') : t('switchToSignIn')}
           </button>
         </p>
       </div>

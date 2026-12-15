@@ -1,0 +1,6 @@
+slug,name,icon_name,description,badge_color,display_order
+accounting-finance,Kế toán & Tài chính,Calculator,Tự động hóa đối soát số liệu, báo cáo tài chính và phân tích chi phí,emerald,1
+hr-training,Nhân sự & Đào tạo,Users,Soạn JD, sàng lọc CV, onboarding và đánh giá hiệu suất nhân sự,cyan,2
+marketing-content,Marketing & Nội dung,Megaphone,Lên ý tưởng chiến dịch, viết bài chuẩn SEO và tối ưu nội dung đa kênh,violet,3
+sales-crm,Kinh doanh & Bán hàng,TrendingUp,Viết email chào hàng, xử lý từ chối và tóm tắt lịch sử chăm sóc khách hàng,amber,4
+admin-operations,Hành chính & Quản trị,Briefcase,Soạn thảo văn bản, biên bản họp, quy trình nội bộ và quản lý lịch trình,slate,5

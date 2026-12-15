@@ -60,6 +60,13 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className="scroll-smooth" suppressHydrationWarning>
       <body className="min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-white bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors">
+        {/* Inline script chong flash sai theme (FOUC) — chay truoc first paint,
+            phai dong bo voi STORAGE_KEY trong ThemeProvider. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('office-ai-hub-theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`,
+          }}
+        />
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
             <Navbar />

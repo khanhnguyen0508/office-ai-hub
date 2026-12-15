@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, Locale } from '@/i18n/routing';
-import { getLocalizedUseCases } from '@/data/getLocalizedData';
+import { getLocalizedCategories, getLocalizedUseCases } from '@/data/getLocalizedData';
 import { Search, X, ArrowRight, Sparkles } from 'lucide-react';
 
 export const OPEN_COMMAND_PALETTE_EVENT = 'office-ai-hub:open-command-palette';
@@ -16,6 +16,13 @@ export function CommandPalette() {
   const router = useRouter();
   const t = useTranslations('CommandPalette');
 
+  const categories = useMemo(() => getLocalizedCategories(locale as Locale), [locale]);
+  const categoryNameBySlug = useMemo(() => {
+    const map = new Map<string, string>();
+    categories.forEach((c) => map.set(c.slug, c.name));
+    return map;
+  }, [categories]);
+
   const useCases = useMemo(() => getLocalizedUseCases(locale as Locale), [locale]);
 
   const filtered = useMemo(() => {
@@ -27,10 +34,12 @@ export function CommandPalette() {
           uc.title.toLowerCase().includes(q) ||
           uc.summary.toLowerCase().includes(q) ||
           uc.targetTool.toLowerCase().includes(q) ||
-          uc.categoryId.toLowerCase().includes(q)
+          uc.categorySlug.toLowerCase().includes(q) ||
+          (categoryNameBySlug.get(uc.categorySlug) ?? '').toLowerCase().includes(q) ||
+          uc.tags.some((tag) => tag.toLowerCase().includes(q))
       )
       .slice(0, 10);
-  }, [query, useCases]);
+  }, [query, useCases, categoryNameBySlug]);
 
   useEffect(() => {
     setSelectedIndex(0);

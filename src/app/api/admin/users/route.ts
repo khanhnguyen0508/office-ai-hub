@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { requireAdmin } from '@/lib/supabase/api-auth';
 
 export async function GET() {
@@ -30,11 +31,13 @@ export async function PATCH(request: NextRequest) {
   const { user, errorResponse } = await requireAdmin();
   if (errorResponse || !user) return errorResponse;
 
-  const supabase = await createClient();
+  // Dung service_role de bypass column-level revoke tren cot `role`.
+  // requireAdmin() o tren da xac thuc quyen admin truoc khi toi day.
+  const supabase = createAdminClient();
   if (!supabase) {
     return NextResponse.json(
-      { error: 'Supabase is not configured' },
-      { status: 503 }
+      { error: 'Supabase admin client is not configured' },
+      { status: 500 }
     );
   }
 

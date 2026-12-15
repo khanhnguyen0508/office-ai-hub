@@ -39,14 +39,25 @@ CREATE TABLE IF NOT EXISTS public.use_cases (
 );
 
 -- 3. Bảng user_bookmarks (Kho yêu thích cá nhân)
+-- use_case_id la TEXT (khong FK) vi id use case hien duoc quan ly trong code
+-- (uc-1, uc-2...) chu khong phai UUID trong DB. Neu sau nay chuyen content
+-- sang Supabase, can migration lai sang UUID + FK.
 CREATE TABLE IF NOT EXISTS public.user_bookmarks (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL, -- Liên kết auth.users(id) của Supabase
-  use_case_id UUID REFERENCES public.use_cases(id) ON DELETE CASCADE,
+  use_case_id TEXT NOT NULL,
   custom_variables JSONB,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   UNIQUE(user_id, use_case_id)
 );
+
+-- Migration cho DB da ton tai (cot cu la UUID + FK toi use_cases):
+--   ALTER TABLE public.user_bookmarks
+--     DROP CONSTRAINT IF EXISTS user_bookmarks_use_case_id_fkey;
+--   ALTER TABLE public.user_bookmarks
+--     ALTER COLUMN use_case_id TYPE TEXT;
+--   ALTER TABLE public.user_bookmarks
+--     ALTER COLUMN use_case_id SET NOT NULL;
 
 -- Row Level Security (RLS)
 ALTER TABLE public.categories ENABLE ROW LEVEL SECURITY;
@@ -128,6 +139,14 @@ CREATE POLICY "Users can update their own profile"
 CREATE POLICY "Admins can manage all profiles"
   ON public.profiles FOR ALL
   USING (public.is_admin());
+
+-- Column-level hardening: chan user tu doi `role` (hoac `id`) qua anon key.
+-- Quyen UPDATE chi con tren cac cot khong nhay cam; thay doi role chi thuc
+-- hien qua service_role (admin API) hoac Supabase dashboard.
+REVOKE UPDATE ON public.profiles FROM authenticated;
+REVOKE UPDATE ON public.profiles FROM anon;
+GRANT UPDATE (email, full_name, avatar_url, updated_at)
+  ON public.profiles TO authenticated;
 
 -- ==========================================
 -- 5. Policies bổ sung cho Categories & Use Cases (Admin CRUD)
@@ -223,3 +242,38 @@ CREATE POLICY "Admins can manage all trending prompts"
   ON public.trending_prompts FOR ALL
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
+
+-- ==========================================
+-- 9. Grants (BAT BUOC chay kem schema)
+-- ==========================================
+-- RLS chi la lop phan quyen hang; thieu GRANT thi PostgREST
+-- tra loi "42501 permission denied for table ..." va moi API
+-- doc/ghi Supabase deu that bai. Chay block nay tren DB da ton tai.
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+
+-- categories & use_cases: public doc, admin ghi (RLS da chan write)
+GRANT SELECT ON public.categories TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.categories TO authenticated;
+GRANT SELECT ON public.use_cases TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.use_cases TO authenticated;
+
+-- bookmarks: chi user da login
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.user_bookmarks TO authenticated;
+
+-- profiles: user doc profile cua minh; UPDATE cot da grant rieng o muc 4
+GRANT SELECT ON public.profiles TO authenticated;
+
+-- submissions: public submit (ke ca chua login), admin quan ly
+GRANT INSERT ON public.submissions TO anon, authenticated;
+GRANT SELECT, UPDATE, DELETE ON public.submissions TO authenticated;
+
+-- analytics_events: public insert (tracking), admin doc
+GRANT INSERT ON public.analytics_events TO anon, authenticated;
+GRANT SELECT ON public.analytics_events TO authenticated;
+
+-- trending_prompts: public doc ban published (RLS loc status), admin ghi
+GRANT SELECT ON public.trending_prompts TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.trending_prompts TO authenticated;
+
+-- service_role bypass RLS nhung van can table privileges
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;

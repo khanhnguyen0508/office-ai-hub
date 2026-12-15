@@ -3,6 +3,9 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link, routing, Locale } from '@/i18n/routing';
 import { USE_CASES } from '@/data/useCases';
+import { createClient } from '@/lib/supabase/server';
+import { mapDbUseCase, DbUseCaseRow } from '@/lib/useCaseDb';
+import { UseCase } from '@/types';
 import {
   getLocalizedCategories,
   getLocalizedUseCaseBySlug,
@@ -35,10 +38,33 @@ export function generateStaticParams() {
   );
 }
 
+// Slug khong nam trong generateStaticParams (use case tao tu admin trong
+// Supabase) van render on-demand nho dynamicParams = true (mac dinh).
+
+async function getDbUseCaseBySlug(slug: string): Promise<UseCase | undefined> {
+  const supabase = await createClient();
+  if (!supabase) return undefined;
+
+  const { data, error } = await supabase
+    .from('use_cases')
+    .select('*')
+    .eq('slug', slug)
+    .maybeSingle();
+
+  if (error || !data) return undefined;
+  return mapDbUseCase(data as DbUseCaseRow);
+}
+
 export default async function SolutionDetailPage({ params }: Props) {
   setRequestLocale(params.locale);
   const t = await getTranslations('SolutionDetail');
-  const useCase = getLocalizedUseCaseBySlug(params.slug, params.locale);
+  let useCase = getLocalizedUseCaseBySlug(params.slug, params.locale);
+
+  // Fallback: use case do admin tao trong Supabase (content tieng Viet,
+  // chua co ban dich en/zh).
+  if (!useCase) {
+    useCase = await getDbUseCaseBySlug(params.slug);
+  }
 
   if (!useCase) {
     notFound();
@@ -132,6 +158,8 @@ export default async function SolutionDetailPage({ params }: Props) {
           variables={useCase.promptTemplate.variables}
           targetTool={useCase.targetTool}
           useCaseTitle={useCase.title}
+          useCaseId={useCase.id}
+          category={useCase.categorySlug}
         />
       </section>
 

@@ -5,6 +5,9 @@ import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, Locale } from '@/i18n/routing';
 import { getLocalizedUseCases } from '@/data/getLocalizedData';
+import { mapDbUseCase, DbUseCaseRow } from '@/lib/useCaseDb';
+import { USE_CASES } from '@/data/useCases';
+import { UseCase } from '@/types';
 import { SolutionCard } from '@/components/solutions/SolutionCard';
 import { SolutionFilter } from '@/components/solutions/SolutionFilter';
 import { LayoutGrid, AlertCircle } from 'lucide-react';
@@ -29,6 +32,34 @@ function SolutionsContent() {
   const t = useTranslations('Solutions');
 
   const localizedUseCases = useMemo(() => getLocalizedUseCases(locale), [locale]);
+  const [dbCases, setDbCases] = useState<UseCase[]>([]);
+
+  // Use case tao tu admin (Supabase) — merge vao danh sach, bo qua slug trung
+  // voi content tinh trong code.
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/use-cases')
+      .then((res) => (res.ok ? res.json() : { data: [] }))
+      .then((body) => {
+        if (cancelled) return;
+        const rows = (body?.data ?? []) as DbUseCaseRow[];
+        const staticSlugs = new Set(USE_CASES.map((uc) => uc.slug));
+        setDbCases(
+          rows
+            .filter((row) => row.slug && !staticSlugs.has(row.slug))
+            .map(mapDbUseCase)
+        );
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const allCases = useMemo(
+    () => [...localizedUseCases, ...dbCases],
+    [localizedUseCases, dbCases]
+  );
 
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
   const [selectedCategory, setSelectedCategory] = useState(searchParams.get('dept') || 'all');
@@ -94,7 +125,7 @@ function SolutionsContent() {
 
   // Filter use cases
   const filteredCases = useMemo(() => {
-    return localizedUseCases.filter((item) => {
+    return allCases.filter((item) => {
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
         const matchesTitle = item.title.toLowerCase().includes(query);
@@ -117,7 +148,7 @@ function SolutionsContent() {
 
       return true;
     });
-  }, [localizedUseCases, searchQuery, selectedCategory, selectedTool, selectedDifficulty]);
+  }, [allCases, searchQuery, selectedCategory, selectedTool, selectedDifficulty]);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">

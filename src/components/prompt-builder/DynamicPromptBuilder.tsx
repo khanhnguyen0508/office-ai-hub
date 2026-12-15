@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Locale } from '@/i18n/routing';
 import { PromptVariable } from '@/types';
@@ -60,6 +60,15 @@ export function DynamicPromptBuilder({
   const [outputLanguage, setOutputLanguage] = useState<Locale>(pageLocale);
   const [copied, setCopied] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
+  const viewTrackedRef = useRef(false);
+
+  // Track 1 lan view moi khi mo trang chi tiet
+  useEffect(() => {
+    if (useCaseId && !viewTrackedRef.current) {
+      viewTrackedRef.current = true;
+      trackUseCaseEvent(useCaseId, 'views');
+    }
+  }, [useCaseId]);
 
   // Hydrate form values from URL ?p= preset if present
   useEffect(() => {
@@ -202,17 +211,17 @@ export function DynamicPromptBuilder({
           <button
             onClick={handleSharePreset}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white/15 hover:bg-white/25 text-white rounded-lg transition-colors border border-white/20"
-            title="Tạo link chia sẻ với các thông số đã điền sẵn"
+            title={t('shareTitle')}
           >
             {shareCopied ? (
               <>
                 <Check className="w-3.5 h-3.5 text-emerald-200" />
-                Đã copy link!
+                {t('shareCopied')}
               </>
             ) : (
               <>
                 <Share2 className="w-3.5 h-3.5" />
-                Chia sẻ cấu hình
+                {t('shareButton')}
               </>
             )}
           </button>

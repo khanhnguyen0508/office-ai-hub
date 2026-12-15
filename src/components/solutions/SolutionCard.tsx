@@ -6,6 +6,7 @@ import { Link } from '@/i18n/routing';
 import { UseCase } from '@/types';
 import { useBookmarks } from '@/lib/storage/bookmarkStore';
 import { copyToClipboard } from '@/lib/utils';
+import { trackUseCaseEvent } from '@/lib/storage/analyticsStore';
 import {
   Bookmark,
   Copy,
@@ -30,6 +31,7 @@ export function SolutionCard({ useCase }: SolutionCardProps) {
     const defaultPrompt = useCase.promptTemplate.templateText;
     const success = await copyToClipboard(defaultPrompt);
     if (success) {
+      trackUseCaseEvent(useCase.id, 'copies');
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }

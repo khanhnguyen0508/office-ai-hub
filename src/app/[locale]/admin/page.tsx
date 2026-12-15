@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { useRouter, Link } from '@/i18n/routing';
+import { useTranslations, useLocale } from 'next-intl';
+import { useRouter, Link, Locale } from '@/i18n/routing';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import { getLocalizedCategories } from '@/data/getLocalizedData';
 import {
   BarChart3,
   CheckCircle2,
@@ -39,7 +41,7 @@ interface UseCaseRow {
   id: string;
   title: string;
   slug: string;
-  description: string;
+  summary: string;
   difficulty: string;
   created_at: string;
 }
@@ -54,6 +56,9 @@ interface UserProfileRow {
 
 export default function AdminDashboardPage() {
   const router = useRouter();
+  const locale = useLocale() as Locale;
+  const t = useTranslations('AdminDashboard');
+  const categories = getLocalizedCategories(locale);
   const [authStatus, setAuthStatus] = useState<'checking' | 'authorized' | 'forbidden'>('checking');
   const [activeTab, setActiveTab] = useState<TabKey>('analytics');
   const [loading, setLoading] = useState(false);
@@ -68,7 +73,10 @@ export default function AdminDashboardPage() {
   const [newTitle, setNewTitle] = useState('');
   const [newSlug, setNewSlug] = useState('');
   const [newDesc, setNewDesc] = useState('');
-  const [newDifficulty, setNewDifficulty] = useState('beginner');
+  const [newCategorySlug, setNewCategorySlug] = useState(categories[0]?.slug ?? '');
+  const [newTool, setNewTool] = useState('ChatGPT');
+  const [newPromptText, setNewPromptText] = useState('');
+  const [newDifficulty, setNewDifficulty] = useState('Cơ bản');
 
   const fetchAllData = useCallback(async () => {
     setLoading(true);
@@ -86,11 +94,11 @@ export default function AdminDashboardPage() {
       if (ucRes.ok) setUseCases((await ucRes.json()).data ?? []);
       if (usrRes.ok) setUsers((await usrRes.json()).data ?? []);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Không thể tải dữ liệu');
+      setError(err instanceof Error ? err.message : t('loadError'));
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     const checkAccessAndLoad = async () => {
@@ -152,14 +160,18 @@ export default function AdminDashboardPage() {
 
   const handleCreateUseCase = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError(null);
     const res = await fetch('/api/use-cases', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         title: newTitle,
         slug: newSlug,
-        description: newDesc,
+        category_slug: newCategorySlug,
+        summary: newDesc,
+        target_tool: newTool,
         difficulty: newDifficulty,
+        prompt_text: newPromptText,
       }),
     });
     if (res.ok) {
@@ -168,6 +180,10 @@ export default function AdminDashboardPage() {
       setNewTitle('');
       setNewSlug('');
       setNewDesc('');
+      setNewPromptText('');
+    } else {
+      const body = await res.json().catch(() => null);
+      setError(body?.error ?? `${t('createError')} (HTTP ${res.status})`);
     }
   };
 
@@ -196,16 +212,23 @@ export default function AdminDashboardPage() {
   };
 
   const tabs: { key: TabKey; label: string; icon: React.ElementType }[] = [
-    { key: 'analytics', label: 'Tổng quan Analytics', icon: BarChart3 },
-    { key: 'submissions', label: `Submissions (${submissions.length})`, icon: FileCheck2 },
-    { key: 'use-cases', label: `Use Cases (${useCases.length})`, icon: Layers },
-    { key: 'users', label: `Users (${users.length})`, icon: Users },
+    { key: 'analytics', label: t('tabAnalytics'), icon: BarChart3 },
+    { key: 'submissions', label: t('tabSubmissions', { count: submissions.length }), icon: FileCheck2 },
+    { key: 'use-cases', label: t('tabUseCases', { count: useCases.length }), icon: Layers },
+    { key: 'users', label: t('tabUsers', { count: users.length }), icon: Users },
   ];
+
+  const statusLabel = (status: string) =>
+    status === 'approved'
+      ? t('statusApproved')
+      : status === 'rejected'
+      ? t('statusRejected')
+      : t('statusPending');
 
   if (authStatus === 'checking') {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-sm text-slate-500 dark:text-slate-400">
-        Đang kiểm tra quyền truy cập...
+        {t('checking')}
       </div>
     );
   }
@@ -217,16 +240,16 @@ export default function AdminDashboardPage() {
           <ShieldAlert className="w-7 h-7" />
         </div>
         <h1 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-          Không có quyền truy cập (403)
+          {t('forbiddenTitle')}
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
-          Trang này chỉ dành cho tài khoản quản trị viên (Admin).
+          {t('forbiddenDesc')}
         </p>
         <Link
           href="/"
           className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition-colors"
         >
-          Quay về trang chủ
+          {t('backHome')}
         </Link>
       </div>
     );
@@ -238,10 +261,10 @@ export default function AdminDashboardPage() {
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Shield className="w-7 h-7 text-emerald-500" />
-            Admin Dashboard
+            {t('title')}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Quản trị hệ thống OfficeAI Hub kết nối trực tiếp Supabase
+            {t('subtitle')}
           </p>
         </div>
         <button
@@ -251,7 +274,7 @@ export default function AdminDashboardPage() {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-          Làm mới
+          {t('refresh')}
         </button>
       </div>
 
@@ -289,29 +312,29 @@ export default function AdminDashboardPage() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white dark:bg-slate-900">
-              <p className="text-xs text-slate-500">Tổng sự kiện Analytics</p>
+              <p className="text-xs text-slate-500">{t('statEvents')}</p>
               <p className="text-2xl font-bold mt-1">{events.length}</p>
             </div>
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white dark:bg-slate-900">
-              <p className="text-xs text-slate-500">Use Cases trong DB</p>
+              <p className="text-xs text-slate-500">{t('statUseCases')}</p>
               <p className="text-2xl font-bold mt-1">{useCases.length}</p>
             </div>
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white dark:bg-slate-900">
-              <p className="text-xs text-slate-500">Submissions chờ duyệt</p>
+              <p className="text-xs text-slate-500">{t('statPendingSubs')}</p>
               <p className="text-2xl font-bold mt-1 text-amber-500">
                 {submissions.filter((s) => s.status === 'pending').length}
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white dark:bg-slate-900">
-              <p className="text-xs text-slate-500">Tổng người dùng</p>
+              <p className="text-xs text-slate-500">{t('statUsers')}</p>
               <p className="text-2xl font-bold mt-1 text-emerald-500">{users.length}</p>
             </div>
           </div>
 
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
-            <h2 className="font-semibold mb-4">Sự kiện gần đây</h2>
+            <h2 className="font-semibold mb-4">{t('recentEvents')}</h2>
             {events.length === 0 ? (
-              <p className="text-sm text-slate-500">Chưa có sự kiện nào được ghi nhận.</p>
+              <p className="text-sm text-slate-500">{t('noEvents')}</p>
             ) : (
               <div className="space-y-2 max-h-96 overflow-y-auto">
                 {events.slice(0, 30).map((ev) => (
@@ -340,7 +363,7 @@ export default function AdminDashboardPage() {
       {activeTab === 'submissions' && (
         <div className="space-y-4">
           {submissions.length === 0 ? (
-            <p className="text-sm text-slate-500">Chưa có submission nào.</p>
+            <p className="text-sm text-slate-500">{t('noSubmissions')}</p>
           ) : (
             submissions.map((sub) => (
               <div
@@ -361,7 +384,7 @@ export default function AdminDashboardPage() {
                           : 'bg-amber-100 text-amber-700'
                       }`}
                     >
-                      {sub.status}
+                      {statusLabel(sub.status)}
                     </span>
                   </div>
                   <p className="text-sm text-slate-500 mt-1">{sub.description}</p>
@@ -371,7 +394,7 @@ export default function AdminDashboardPage() {
                     type="button"
                     onClick={() => handleSubmissionStatus(sub.id, 'approved')}
                     className="p-2 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100"
-                    title="Duyệt"
+                    title={t('approve')}
                   >
                     <CheckCircle2 className="w-4 h-4" />
                   </button>
@@ -379,7 +402,7 @@ export default function AdminDashboardPage() {
                     type="button"
                     onClick={() => handleSubmissionStatus(sub.id, 'rejected')}
                     className="p-2 rounded-lg bg-amber-50 text-amber-600 hover:bg-amber-100"
-                    title="Từ chối"
+                    title={t('reject')}
                   >
                     <XCircle className="w-4 h-4" />
                   </button>
@@ -387,7 +410,7 @@ export default function AdminDashboardPage() {
                     type="button"
                     onClick={() => handleDeleteSubmission(sub.id)}
                     className="p-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100"
-                    title="Xóa"
+                    title={t('delete')}
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -407,12 +430,12 @@ export default function AdminDashboardPage() {
           >
             <h2 className="font-semibold flex items-center gap-2">
               <Plus className="w-4 h-4 text-emerald-500" />
-              Thêm Use Case mới
+              {t('addUseCase')}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <input
                 type="text"
-                placeholder="Tiêu đề"
+                placeholder={t('fieldTitle')}
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
                 required
@@ -420,35 +443,67 @@ export default function AdminDashboardPage() {
               />
               <input
                 type="text"
-                placeholder="Slug (vd: viet-email-nhanh)"
+                placeholder={t('fieldSlug')}
                 value={newSlug}
                 onChange={(e) => setNewSlug(e.target.value)}
                 required
+                pattern="[a-z0-9]+(-[a-z0-9]+)*"
+                title={t('fieldSlugHint')}
                 className="rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
               />
+              <select
+                value={newCategorySlug}
+                onChange={(e) => setNewCategorySlug(e.target.value)}
+                className="rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
+              >
+                {categories.map((cat) => (
+                  <option key={cat.slug} value={cat.slug}>
+                    {cat.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <select
+                value={newTool}
+                onChange={(e) => setNewTool(e.target.value)}
+                className="rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
+              >
+                <option value="ChatGPT">ChatGPT</option>
+                <option value="Claude">Claude</option>
+                <option value="Gemini">Gemini</option>
+              </select>
               <select
                 value={newDifficulty}
                 onChange={(e) => setNewDifficulty(e.target.value)}
                 className="rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
               >
-                <option value="beginner">Beginner</option>
-                <option value="intermediate">Intermediate</option>
-                <option value="advanced">Advanced</option>
+                <option value="Cơ bản">{t('difficultyBeginner')}</option>
+                <option value="Trung cấp">{t('difficultyIntermediate')}</option>
+                <option value="Nâng cao">{t('difficultyAdvanced')}</option>
               </select>
             </div>
             <textarea
-              placeholder="Mô tả ngắn..."
+              placeholder={t('fieldSummary')}
               value={newDesc}
               onChange={(e) => setNewDesc(e.target.value)}
               required
               rows={2}
               className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm"
             />
+            <textarea
+              placeholder={t('fieldPrompt')}
+              value={newPromptText}
+              onChange={(e) => setNewPromptText(e.target.value)}
+              required
+              rows={3}
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-sm font-mono"
+            />
             <button
               type="submit"
               className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-medium"
             >
-              Tạo Use Case
+              {t('createUseCase')}
             </button>
           </form>
 
@@ -466,7 +521,7 @@ export default function AdminDashboardPage() {
                   type="button"
                   onClick={() => handleDeleteUseCase(uc.id)}
                   className="p-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100"
-                  title="Xóa"
+                  title={t('delete')}
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -482,10 +537,10 @@ export default function AdminDashboardPage() {
           <table className="w-full min-w-[600px] text-left text-sm">
             <thead className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
               <tr>
-                <th className="px-4 py-3 font-medium">Email</th>
-                <th className="px-4 py-3 font-medium">Họ tên</th>
-                <th className="px-4 py-3 font-medium">Role</th>
-                <th className="px-4 py-3 font-medium text-right">Hành động</th>
+                <th className="px-4 py-3 font-medium">{t('colEmail')}</th>
+                <th className="px-4 py-3 font-medium">{t('colName')}</th>
+                <th className="px-4 py-3 font-medium">{t('colRole')}</th>
+                <th className="px-4 py-3 font-medium text-right">{t('colActions')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -510,7 +565,7 @@ export default function AdminDashboardPage() {
                       onClick={() => handleToggleUserRole(u.id, u.role)}
                       className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium"
                     >
-                      {u.role === 'admin' ? 'Hạ xuống User' : 'Nâng lên Admin'}
+                      {u.role === 'admin' ? t('demoteUser') : t('promoteAdmin')}
                     </button>
                   </td>
                 </tr>

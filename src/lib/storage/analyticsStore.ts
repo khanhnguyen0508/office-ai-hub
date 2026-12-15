@@ -57,6 +57,32 @@ export function getAnalytics(): AnalyticsMap {
   return readJson<AnalyticsMap>(ANALYTICS_KEY, {});
 }
 
+const EVENT_TYPE_MAP = {
+  views: 'view',
+  copies: 'copy',
+  exports: 'export',
+} as const;
+
+// Fire-and-forget: gui event len server (API tu gan user_id neu da login).
+// That bai im lang — khong anh huong UX.
+function trackRemoteEvent(useCaseId: string, event: keyof typeof EVENT_TYPE_MAP) {
+  if (typeof window === 'undefined') return;
+  try {
+    void fetch('/api/analytics', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event_type: EVENT_TYPE_MAP[event],
+        use_case_id: useCaseId,
+        metadata: { source: 'web' },
+      }),
+      keepalive: true,
+    }).catch(() => undefined);
+  } catch {
+    // ignore
+  }
+}
+
 export function trackUseCaseEvent(useCaseId: string, event: 'views' | 'copies' | 'exports') {
   if (typeof window === 'undefined' || !useCaseId) return;
   const map = getAnalytics();
@@ -66,6 +92,7 @@ export function trackUseCaseEvent(useCaseId: string, event: 'views' | 'copies' |
     [event]: current[event] + 1,
   };
   localStorage.setItem(ANALYTICS_KEY, JSON.stringify(map));
+  trackRemoteEvent(useCaseId, event);
 }
 
 export function getSubmissions(): CommunitySubmission[] {

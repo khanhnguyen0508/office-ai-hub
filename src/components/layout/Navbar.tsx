@@ -20,6 +20,8 @@ import {
   Sun,
   Moon,
   ShieldCheck,
+  Flame,
+  Send,
 } from 'lucide-react';
 
 export function Navbar() {
@@ -32,7 +34,9 @@ export function Navbar() {
   const navLinks = [
     { href: '/', label: t('home'), icon: Compass },
     { href: '/solutions', label: t('solutions'), icon: LayoutGrid },
+    { href: '/trending', label: t('trending'), icon: Flame },
     { href: '/library', label: t('library'), icon: Bookmark, badge: isLoaded ? count : 0 },
+    { href: '/submit', label: t('submit'), icon: Send },
   ];
 
   return (

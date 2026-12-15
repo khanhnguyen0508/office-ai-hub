@@ -69,6 +69,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/trending" className="hover:text-emerald-400 transition-colors">
+                  {t('trendingPrompts')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/submit" className="hover:text-emerald-400 transition-colors">
+                  {t('submitSolution')}
+                </Link>
+              </li>
+              <li>
                 <Link href="/library" className="hover:text-emerald-400 transition-colors">
                   {t('personalLibrary')}
                 </Link>
