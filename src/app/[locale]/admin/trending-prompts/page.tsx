@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useCallback } from 'react';
+import { useTranslations } from 'next-intl';
 import { Check, X, Trash2, Plus, Sparkles, Loader2, ExternalLink } from 'lucide-react';
 
 interface TrendingPrompt {
@@ -16,6 +17,7 @@ interface TrendingPrompt {
 }
 
 export default function AdminTrendingPromptsPage() {
+  const t = useTranslations('AdminTrending');
   const [items, setItems] = useState<TrendingPrompt[]>([]);
   const [filter, setFilter] = useState<'all' | 'pending' | 'published' | 'rejected'>('pending');
   const [loading, setLoading] = useState(true);
@@ -105,10 +107,10 @@ export default function AdminTrendingPromptsPage() {
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <Sparkles className="w-6 h-6 text-amber-500" />
-            Quản lý Prompt Vui Vẻ / Hot
+            {t('title')}
           </h1>
           <p className="text-sm text-gray-500 mt-1">
-            Duyệt các prompt AI tự động tìm từ Google hoặc thêm tay trực tiếp.
+            {t('subtitle')}
           </p>
         </div>
         <button
@@ -116,7 +118,7 @@ export default function AdminTrendingPromptsPage() {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700"
         >
           <Plus className="w-4 h-4" />
-          Thêm tay prompt mới
+          {t('addManual')}
         </button>
       </div>
 
@@ -125,21 +127,21 @@ export default function AdminTrendingPromptsPage() {
           onSubmit={handleAddManual}
           className="mb-6 p-5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 space-y-4"
         >
-          <h2 className="font-semibold text-lg">Thêm Prompt Mới (Đăng ngay)</h2>
+          <h2 className="font-semibold text-lg">{t('formTitle')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-1">Tiêu đề *</label>
+              <label className="block text-sm font-medium mb-1">{t('fieldTitle')}</label>
               <input
                 type="text"
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="VD: Thầy bói AI xem vận mệnh hài hước"
+                placeholder={t('fieldTitlePlaceholder')}
                 className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Công cụ</label>
+              <label className="block text-sm font-medium mb-1">{t('fieldTool')}</label>
               <select
                 value={targetTool}
                 onChange={(e) => setTargetTool(e.target.value)}
@@ -152,28 +154,28 @@ export default function AdminTrendingPromptsPage() {
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">Mô tả ngắn</label>
+            <label className="block text-sm font-medium mb-1">{t('fieldDescription')}</label>
             <input
               type="text"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Mô tả ngắn gọn điểm thú vị của câu lệnh..."
+              placeholder={t('fieldDescriptionPlaceholder')}
               className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">Nội dung Prompt *</label>
+            <label className="block text-sm font-medium mb-1">{t('fieldPrompt')}</label>
             <textarea
               required
               rows={4}
               value={promptText}
               onChange={(e) => setPromptText(e.target.value)}
-              placeholder="Nhập nội dung câu lệnh..."
+              placeholder={t('fieldPromptPlaceholder')}
               className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm font-mono"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">Tags (cách nhau bởi dấu phẩy)</label>
+            <label className="block text-sm font-medium mb-1">{t('fieldTags')}</label>
             <input
               type="text"
               value={tagsInput}
@@ -187,37 +189,38 @@ export default function AdminTrendingPromptsPage() {
               onClick={() => setShowAddForm(false)}
               className="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 text-sm"
             >
-              Hủy
+              {t('cancel')}
             </button>
             <button
               type="submit"
               disabled={submitting}
               className="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 disabled:opacity-50"
             >
-              {submitting ? 'Đang lưu...' : 'Lưu & Đăng'}
+              {submitting ? t('saving') : t('savePublish')}
             </button>
           </div>
         </form>
       )}
 
       <div className="flex gap-2 mb-4">
-        {(['pending', 'published', 'rejected', 'all'] as const).map((tab) => (
+        {(
+          [
+            ['pending', t('filterPending')],
+            ['published', t('filterPublished')],
+            ['rejected', t('filterRejected')],
+            ['all', t('filterAll')],
+          ] as const
+        ).map(([tab, label]) => (
           <button
             key={tab}
             onClick={() => setFilter(tab)}
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium capitalize ${
+            className={`px-3 py-1.5 rounded-lg text-sm font-medium ${
               filter === tab
                 ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900'
                 : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300'
             }`}
           >
-            {tab === 'pending'
-              ? 'Chờ duyệt'
-              : tab === 'published'
-              ? 'Đã đăng'
-              : tab === 'rejected'
-              ? 'Đã từ chối'
-              : 'Tất cả'}
+            {label}
           </button>
         ))}
       </div>
@@ -225,11 +228,11 @@ export default function AdminTrendingPromptsPage() {
       {loading ? (
         <div className="flex items-center justify-center py-12 text-gray-500">
           <Loader2 className="w-5 h-5 animate-spin mr-2" />
-          Đang tải...
+          {t('loading')}
         </div>
       ) : items.length === 0 ? (
         <div className="text-center py-12 text-gray-500 border border-dashed rounded-xl">
-          Không có prompt nào trong mục này.
+          {t('empty')}
         </div>
       ) : (
         <div className="space-y-4">
@@ -268,7 +271,7 @@ export default function AdminTrendingPromptsPage() {
                   {item.status !== 'published' && (
                     <button
                       onClick={() => handleStatusChange(item.id, 'published')}
-                      title="Duyệt & Đăng"
+                      title={t('approvePublish')}
                       className="p-2 rounded-lg bg-green-50 text-green-700 hover:bg-green-100"
                     >
                       <Check className="w-4 h-4" />
@@ -277,7 +280,7 @@ export default function AdminTrendingPromptsPage() {
                   {item.status !== 'rejected' && (
                     <button
                       onClick={() => handleStatusChange(item.id, 'rejected')}
-                      title="Từ chối"
+                      title={t('reject')}
                       className="p-2 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100"
                     >
                       <X className="w-4 h-4" />
@@ -285,7 +288,7 @@ export default function AdminTrendingPromptsPage() {
                   )}
                   <button
                     onClick={() => handleDelete(item.id)}
-                    title="Xóa"
+                    title={t('delete')}
                     className="p-2 rounded-lg bg-red-50 text-red-700 hover:bg-red-100"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -315,7 +318,7 @@ export default function AdminTrendingPromptsPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-blue-600 hover:underline"
                   >
-                    Nguồn tham khảo <ExternalLink className="w-3 h-3" />
+                    {t('sourceRef')} <ExternalLink className="w-3 h-3" />
                   </a>
                 )}
               </div>

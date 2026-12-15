@@ -21,11 +21,11 @@ const SEARCH_TOPICS = [
 
 export async function GET(request: NextRequest) {
   const cronSecret = process.env.CRON_SECRET;
-  if (cronSecret) {
-    const authHeader = request.headers.get('authorization');
-    if (authHeader !== `Bearer ${cronSecret}`) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+  const authHeader = request.headers.get('authorization');
+  // Fail-closed: neu chua cau hinh CRON_SECRET thi chan hoan toan,
+  // tranh bi goi trai phep de dot quota Gemini API.
+  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   const geminiApiKey = process.env.GEMINI_API_KEY;
@@ -46,8 +46,8 @@ export async function GET(request: NextRequest) {
 
   const topic = SEARCH_TOPICS[Math.floor(Math.random() * SEARCH_TOPICS.length)];
 
-  const systemPrompt = `Bạn là biên tập viên sáng tạo chuyên tổng hợp các câu lệnh (AI prompt) miễn phí, vui vẻ và giải trí.
-Hãy tìm kiếm trên Google với chủ đề: "${topic}", sau đó chọn lọc và BIÊN TẬP LẠI (viết lại bằng ngôn từ tự nhiên, không copy nguyên văn) 5 câu lệnh AI thú vị nhất.
+  const systemPrompt = `Bạn là biên tập viên sáng tạo chuyên sáng tác các câu lệnh (AI prompt) miễn phí, vui vẻ và giải trí.
+Hãy sáng tạo và BIÊN TẬP 5 câu lệnh AI thú vị nhất lấy cảm hứng từ chủ đề: "${topic}".
 
 Yêu cầu bắt buộc:
 1. Chỉ chọn các prompt MIỄN PHÍ, mang tính giải trí/vui vẻ (roleplay hài hước, mini-game, kể chuyện, sáng tạo).
@@ -58,7 +58,7 @@ Yêu cầu bắt buộc:
    - "prompt_text": Nội dung câu lệnh hoàn chỉnh bằng tiếng Việt (có thể chèn [biến] để người dùng tự điền)
    - "tags": Mảng 2-3 tag tiếng Việt (ví dụ: ["Hài hước", "Roleplay", "Mini-game"])
    - "target_tool": Một trong ["ChatGPT", "Gemini", "Claude"]
-   - "source_url": URL nguồn tham khảo nếu có (hoặc chuỗi rỗng "")`;
+   - "source_url": Chuỗi rỗng ""`;
 
   try {
     const res = await fetch(

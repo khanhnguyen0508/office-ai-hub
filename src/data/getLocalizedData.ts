@@ -60,7 +60,7 @@ export function getLocalizedUseCases(locale: Locale): UseCase[] {
       promptTemplate: {
         ...uc.promptTemplate,
         variables: uc.promptTemplate.variables.map((v) => {
-          const varOverlay = overlay.variableLabels[v.id];
+          const varOverlay = overlay.variableLabels?.[v.id];
           if (!varOverlay) return v;
 
           return {

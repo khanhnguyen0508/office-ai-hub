@@ -17,7 +17,7 @@ export async function GET(
 
   const { data, error } = await supabase
     .from('use_cases')
-    .select('*, categories(name, slug, icon)')
+    .select('*, categories(name, slug, icon_name)')
     .eq('id', id)
     .single();
 
@@ -45,9 +45,36 @@ export async function PATCH(
   }
 
   const body = await request.json();
+  const allowedFields: Record<string, unknown> = {
+    updated_at: new Date().toISOString(),
+  };
+  for (const key of [
+    'title',
+    'slug',
+    'category_id',
+    'category_slug',
+    'summary',
+    'target_tool',
+    'difficulty',
+    'estimated_time',
+    'tags',
+    'benefits',
+    'workflow',
+    'prompt_template',
+    'before_after',
+    'common_mistakes',
+    'copy_count',
+    'likes_count',
+    'is_featured',
+  ]) {
+    if (key in body) {
+      allowedFields[key] = body[key];
+    }
+  }
+
   const { data, error } = await supabase
     .from('use_cases')
-    .update({ ...body, updated_at: new Date().toISOString() })
+    .update(allowedFields)
     .eq('id', id)
     .select()
     .single();
