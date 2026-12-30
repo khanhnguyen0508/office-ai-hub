@@ -166,7 +166,13 @@
     "emptyTitle": "No saved solutions yet",
     "emptyDesc": "While browsing office scenarios, click the Bookmark icon to save your favorite prompts for quick access anytime.",
     "emptyCta": "Explore solutions library",
-    "searchPlaceholder": "Search in saved solutions..."
+    "searchPlaceholder": "Search in saved solutions...",
+    "streakTitle": "Daily AI Streak",
+    "streakDays": "{count}-day streak",
+    "totalActions": "{count} copies / exports",
+    "badgeStarter": "AI Starter",
+    "badgeHunter": "Prompt Hunter",
+    "badgeMaster": "Office AI Master"
   },
   "Chatbox": {
     "openAria": "Open help assistant",
@@ -310,7 +316,16 @@
     "copy": "Copy",
     "copied": "Copied!",
     "promptLabel": "Prompt content",
-    "source": "Source"
+    "source": "Source",
+    "searchPlaceholder": "Search prompts by title, content, or #tag...",
+    "allTools": "All tools",
+    "randomPick": "Surprise me",
+    "noMatch": "No prompts match the current filters.",
+    "save": "Save prompt",
+    "unsave": "Remove bookmark",
+    "customizeVars": "Customize {count} variables",
+    "hideVars": "Hide variables",
+    "openInAi": "Open in AI"
   },
   "Submit": {
     "eyebrow": "Community contribution",
@@ -322,7 +337,7 @@
     "fieldDescription": "Problem description & usage *",
     "fieldDescriptionPlaceholder": "Describe the work scenario, who will use it and the expected outcome...",
     "fieldPrompt": "Sample prompt (optional)",
-    "fieldPromptPlaceholder": "Paste the prompt template you use, supports {variable} placeholders...",
+    "fieldPromptPlaceholder": "Paste the prompt template you use, supports [variable] placeholders...",
     "fieldTools": "Suitable AI tools",
     "submit": "Submit solution",
     "submitting": "Submitting...",

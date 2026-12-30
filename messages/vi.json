@@ -166,7 +166,13 @@
     "emptyTitle": "Bạn chưa lưu giải pháp nào",
     "emptyDesc": "Khi duyệt các tình huống văn phòng, hãy bấm vào biểu tượng Bookmark để lưu lại những prompt tâm đắc và truy cập nhanh bất cứ lúc nào.",
     "emptyCta": "Khám phá thư viện giải pháp",
-    "searchPlaceholder": "Tìm kiếm trong danh sách đã lưu..."
+    "searchPlaceholder": "Tìm kiếm trong danh sách đã lưu...",
+    "streakTitle": "Chuỗi ngày dùng AI",
+    "streakDays": "{count} ngày liên tiếp",
+    "totalActions": "{count} lượt copy / xuất",
+    "badgeStarter": "Người mới bắt đầu",
+    "badgeHunter": "Thợ săn Prompt",
+    "badgeMaster": "Chuyên gia AI Văn phòng"
   },
   "Chatbox": {
     "openAria": "Mở trợ lý hướng dẫn",
@@ -310,7 +316,16 @@
     "copy": "Sao chép",
     "copied": "Đã sao chép!",
     "promptLabel": "Nội dung prompt",
-    "source": "Nguồn tham khảo"
+    "source": "Nguồn tham khảo",
+    "searchPlaceholder": "Tìm prompt theo tiêu đề, nội dung hoặc #tag...",
+    "allTools": "Tất cả công cụ",
+    "randomPick": "Gợi ý ngẫu nhiên",
+    "noMatch": "Không tìm thấy prompt nào khớp với bộ lọc hiện tại.",
+    "save": "Lưu prompt",
+    "unsave": "Bỏ lưu prompt",
+    "customizeVars": "Tùy chỉnh {count} biến trong prompt",
+    "hideVars": "Ẩn khung tùy chỉnh biến",
+    "openInAi": "Mở trong AI"
   },
   "Submit": {
     "eyebrow": "Đóng góp cộng đồng",
@@ -322,7 +337,7 @@
     "fieldDescription": "Mô tả vấn đề & cách dùng *",
     "fieldDescriptionPlaceholder": "Mô tả tình huống công việc, ai sẽ dùng và kết quả mong đợi...",
     "fieldPrompt": "Mẫu prompt (nếu có)",
-    "fieldPromptPlaceholder": "Dán prompt mẫu bạn đang dùng, hỗ trợ biến {ten_bien}...",
+    "fieldPromptPlaceholder": "Dán prompt mẫu bạn đang dùng, hỗ trợ biến [ten_bien]...",
     "fieldTools": "Công cụ AI phù hợp",
     "submit": "Gửi giải pháp",
     "submitting": "Đang gửi...",

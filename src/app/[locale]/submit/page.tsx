@@ -4,7 +4,8 @@ import React, { useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Locale } from '@/i18n/routing';
 import { getLocalizedCategories } from '@/data/getLocalizedData';
-import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { analyzePrompt } from '@/lib/promptAnalyzer';
+import { Send, CheckCircle2, AlertCircle, Sparkles } from 'lucide-react';
 
 const AI_TOOLS = ['ChatGPT', 'Claude', 'Gemini', 'Copilot'] as const;
 
@@ -21,6 +22,11 @@ export default function SubmitPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+
+  const promptAnalysis = useMemo(
+    () => analyzePrompt(promptTemplate),
+    [promptTemplate]
+  );
 
   const toggleTool = (tool: string) => {
     setAiTools((prev) =>
@@ -90,10 +96,10 @@ export default function SubmitPage() {
           <Send className="w-4 h-4" />
           {t('eyebrow')}
         </div>
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
           {t('title')}
         </h1>
-        <p className="text-sm text-slate-600 mt-1">{t('subtitle')}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{t('subtitle')}</p>
       </div>
 
       {error && (
@@ -103,9 +109,9 @@ export default function SubmitPage() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 space-y-5">
+      <form onSubmit={handleSubmit} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 space-y-5">
         <div className="space-y-1.5">
-          <label className="block text-xs font-semibold text-slate-700">{t('fieldTitle')}</label>
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">{t('fieldTitle')}</label>
           <input
             type="text"
             value={title}
@@ -113,17 +119,17 @@ export default function SubmitPage() {
             required
             maxLength={255}
             placeholder={t('fieldTitlePlaceholder')}
-            className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+            className="w-full px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
           />
         </div>
 
         <div className="space-y-1.5">
-          <label className="block text-xs font-semibold text-slate-700">{t('fieldCategory')}</label>
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">{t('fieldCategory')}</label>
           <select
             value={categorySlug}
             onChange={(e) => setCategorySlug(e.target.value)}
             required
-            className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+            className="w-full px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
           >
             {categories.map((cat) => (
               <option key={cat.slug} value={cat.slug}>
@@ -154,6 +160,45 @@ export default function SubmitPage() {
             placeholder={t('fieldPromptPlaceholder')}
             className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-mono bg-slate-900 text-slate-100 border border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 resize-y"
           />
+          {promptTemplate.trim().length > 0 && (
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="inline-flex items-center gap-1 font-semibold text-slate-700">
+                  <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                  Prompt Score: {promptAnalysis.score}/100
+                </span>
+                <span className="font-mono text-[11px] text-slate-500">
+                  ~{promptAnalysis.tokens} tokens
+                </span>
+              </div>
+              <div className="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
+                <div
+                  className={`h-full transition-all ${
+                    promptAnalysis.score >= 75
+                      ? 'bg-emerald-500'
+                      : promptAnalysis.score >= 50
+                        ? 'bg-amber-500'
+                        : 'bg-rose-400'
+                  }`}
+                  style={{ width: `${promptAnalysis.score}%` }}
+                />
+              </div>
+              <div className="flex flex-wrap gap-1.5 text-[11px]">
+                <span className={promptAnalysis.checks.hasRole ? 'text-emerald-700 font-semibold' : 'text-slate-400'}>
+                  {promptAnalysis.checks.hasRole ? '✓' : '○'} Role/Persona
+                </span>
+                <span className={promptAnalysis.checks.hasStructure ? 'text-emerald-700 font-semibold' : 'text-slate-400'}>
+                  {promptAnalysis.checks.hasStructure ? '✓' : '○'} Output format
+                </span>
+                <span className={promptAnalysis.checks.hasVariables ? 'text-emerald-700 font-semibold' : 'text-slate-400'}>
+                  {promptAnalysis.checks.hasVariables ? '✓' : '○'} {'{{variables}}'}
+                </span>
+                <span className={promptAnalysis.checks.hasGoodLength ? 'text-emerald-700 font-semibold' : 'text-slate-400'}>
+                  {promptAnalysis.checks.hasGoodLength ? '✓' : '○'} 60+ chars
+                </span>
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="space-y-1.5">

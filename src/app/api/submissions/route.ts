@@ -40,8 +40,29 @@ export async function POST(request: NextRequest) {
   }
 
   const { user } = await getCurrentUserWithRole();
-  const body = await request.json();
-  const { title, category_slug, description, prompt_template, ai_tools } = body;
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
+  }
+
+  const title = typeof body.title === 'string' ? body.title.trim() : '';
+  const category_slug =
+    typeof body.category_slug === 'string' ? body.category_slug.trim() : '';
+  const description =
+    typeof body.description === 'string' ? body.description.trim() : '';
+  const prompt_template =
+    typeof body.prompt_template === 'string'
+      ? body.prompt_template.trim() || null
+      : null;
+  const ai_tools = Array.isArray(body.ai_tools)
+    ? body.ai_tools
+        .filter((item): item is string => typeof item === 'string')
+        .map((item) => item.trim())
+        .filter(Boolean)
+        .slice(0, 10)
+    : [];
 
   if (!title || !category_slug || !description) {
     return NextResponse.json(
@@ -50,23 +71,31 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { data, error } = await supabase
-    .from('submissions')
-    .insert({
-      user_id: user?.id ?? null,
-      title,
-      category_slug,
-      description,
-      prompt_template: prompt_template ?? null,
-      ai_tools: Array.isArray(ai_tools) ? ai_tools : [],
-      status: 'pending',
-    })
-    .select()
-    .single();
+  if (
+    title.length > 255 ||
+    category_slug.length > 100 ||
+    description.length > 4000 ||
+    (prompt_template && prompt_template.length > 8000)
+  ) {
+    return NextResponse.json(
+      { error: 'One or more fields exceed the allowed length' },
+      { status: 400 }
+    );
+  }
+
+  const { error } = await supabase.from('submissions').insert({
+    user_id: user?.id ?? null,
+    title,
+    category_slug,
+    description,
+    prompt_template,
+    ai_tools,
+    status: 'pending',
+  });
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ data }, { status: 201 });
+  return NextResponse.json({ ok: true }, { status: 201 });
 }

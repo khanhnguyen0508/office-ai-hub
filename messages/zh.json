@@ -166,7 +166,13 @@
     "emptyTitle": "您尚未收藏任何方案",
     "emptyDesc": "浏览办公场景时，点击书签图标即可收藏心仪的提示词，随时快速取用。",
     "emptyCta": "探索方案库",
-    "searchPlaceholder": "在已收藏的方案中搜索..."
+    "searchPlaceholder": "在已收藏的方案中搜索...",
+    "streakTitle": "AI 连续使用天数",
+    "streakDays": "连续 {count} 天",
+    "totalActions": "{count} 次复制 / 导出",
+    "badgeStarter": "AI 新手",
+    "badgeHunter": "提示词猎人",
+    "badgeMaster": "办公 AI 专家"
   },
   "Chatbox": {
     "openAria": "打开使用助手",
@@ -310,7 +316,16 @@
     "copy": "复制",
     "copied": "已复制！",
     "promptLabel": "提示词内容",
-    "source": "参考来源"
+    "source": "参考来源",
+    "searchPlaceholder": "按标题、内容或 #标签 搜索提示词...",
+    "allTools": "全部工具",
+    "randomPick": "随机推荐",
+    "noMatch": "没有符合当前筛选条件的提示词。",
+    "save": "收藏提示词",
+    "unsave": "取消收藏",
+    "customizeVars": "自定义 {count} 个变量",
+    "hideVars": "收起变量",
+    "openInAi": "在 AI 中打开"
   },
   "Submit": {
     "eyebrow": "社区贡献",
@@ -322,7 +337,7 @@
     "fieldDescription": "问题描述与用法 *",
     "fieldDescriptionPlaceholder": "描述工作场景、使用者以及期望的结果...",
     "fieldPrompt": "提示词模板（可选）",
-    "fieldPromptPlaceholder": "粘贴您使用的提示词模板，支持 {变量} 占位符...",
+    "fieldPromptPlaceholder": "粘贴您使用的提示词模板，支持 [变量] 占位符...",
     "fieldTools": "适用的 AI 工具",
     "submit": "提交方案",
     "submitting": "提交中...",
