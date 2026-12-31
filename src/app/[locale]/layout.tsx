@@ -1,5 +1,20 @@
 import type { Metadata } from 'next';
+import { Be_Vietnam_Pro, JetBrains_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
+
+const beVietnamPro = Be_Vietnam_Pro({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-be-vietnam-pro',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '500', '600'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import '../globals.css';
@@ -58,8 +73,12 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className="scroll-smooth" suppressHydrationWarning>
-      <body className="min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-white bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors">
+    <html
+      lang={locale}
+      className={`scroll-smooth ${beVietnamPro.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-500 selection:text-white bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
         {/* Inline script chong flash sai theme (FOUC) — chay truoc first paint,
             phai dong bo voi STORAGE_KEY trong ThemeProvider. */}
         <script
