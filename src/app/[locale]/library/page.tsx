@@ -124,7 +124,7 @@ export default function LibraryPage() {
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border ${
                 copiedAll
                   ? 'bg-emerald-600 text-white border-emerald-600'
-                  : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
+                  : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
               }`}
             >
               {copiedAll ? (
@@ -141,7 +141,7 @@ export default function LibraryPage() {
             <button
               type="button"
               onClick={() => handleDownloadFile('md')}
-              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition-all"
+              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all"
               title="Download Markdown"
             >
               <Download className="w-3.5 h-3.5 text-slate-400" /> .MD
@@ -150,7 +150,7 @@ export default function LibraryPage() {
             <button
               type="button"
               onClick={() => handleDownloadFile('json')}
-              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition-all"
+              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all"
               title="Download JSON"
             >
               <Download className="w-3.5 h-3.5 text-slate-400" /> .JSON
@@ -158,7 +158,7 @@ export default function LibraryPage() {
 
             <button
               onClick={handleClearAll}
-              className="p-2 text-slate-400 hover:text-rose-600 rounded-xl hover:bg-rose-50 transition-colors"
+              className="p-2 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/60 transition-colors"
               title={t('clearAllTitle')}
             >
               <Trash2 className="w-4 h-4" />
@@ -175,14 +175,14 @@ export default function LibraryPage() {
           {t('loading')}
         </div>
       ) : savedCases.length === 0 ? (
-        <div className="p-12 sm:p-16 text-center bg-white rounded-3xl border border-slate-200/80 space-y-4 max-w-2xl mx-auto shadow-xs">
-          <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto shadow-inner">
+        <div className="p-12 sm:p-16 text-center bg-white dark:bg-slate-800/80 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 space-y-4 max-w-2xl mx-auto shadow-xs">
+          <div className="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-inner">
             <Bookmark className="w-8 h-8" />
           </div>
-          <h3 className="font-extrabold text-xl text-slate-900">
+          <h3 className="font-extrabold text-xl text-slate-900 dark:text-slate-100">
             {t('emptyTitle')}
           </h3>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-md mx-auto">
             {t('emptyDesc')}
           </p>
           <div className="pt-2">
@@ -203,7 +203,7 @@ export default function LibraryPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t('searchPlaceholder')}
-              className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-slate-800"
+              className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-slate-800 dark:text-slate-100"
             />
           </div>
 

@@ -6,7 +6,6 @@ import confetti from 'canvas-confetti';
 import { copyToClipboard } from '@/lib/utils';
 import { useBookmarks } from '@/lib/storage/bookmarkStore';
 import { trackUseCaseEvent } from '@/lib/storage/analyticsStore';
-import { estimateTokens } from '@/lib/promptAnalyzer';
 import {
   ArrowUpRight,
   Bookmark,
@@ -181,9 +180,6 @@ export function TrendingPromptCard({
         <div className="flex items-center justify-between gap-2">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             {t('promptLabel')}
-          </span>
-          <span className="text-[10px] font-mono text-slate-400">
-            ~{estimateTokens(resolvedPrompt)} tokens
           </span>
         </div>
         <pre className="mt-1.5 whitespace-pre-wrap font-mono text-xs bg-slate-900 text-slate-100 p-3.5 rounded-xl leading-relaxed max-h-40 overflow-y-auto">

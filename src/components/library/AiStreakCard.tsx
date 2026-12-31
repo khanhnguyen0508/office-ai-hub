@@ -72,27 +72,27 @@ export function AiStreakCard() {
         : 'badgeStarter';
 
   return (
-    <div className="bg-gradient-to-r from-emerald-50 via-white to-amber-50 rounded-2xl border border-emerald-200/80 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="bg-gradient-to-r from-emerald-50/70 via-white to-amber-50/70 dark:from-slate-800/90 dark:via-slate-800/80 dark:to-slate-800/90 rounded-2xl border border-emerald-200/80 dark:border-slate-700/80 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div className="flex items-center gap-3.5">
-        <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-          <Flame className="w-6 h-6 fill-amber-500" />
+        <div className="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <Flame className="w-6 h-6 fill-amber-500 dark:fill-amber-400" />
         </div>
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
             {t('streakTitle')}
           </p>
-          <p className="text-lg font-extrabold text-slate-900">
+          <p className="text-lg font-extrabold text-slate-900 dark:text-slate-100">
             {t('streakDays', { count: streak })}
           </p>
         </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700">
-          <Zap className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <Zap className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
           {t('totalActions', { count: totalActions })}
         </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-xs font-bold text-amber-800 dark:text-amber-300">
           {totalActions >= 20 ? (
             <Award className="w-3.5 h-3.5" />
           ) : (
