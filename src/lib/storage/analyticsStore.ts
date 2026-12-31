@@ -1,5 +1,7 @@
 const ANALYTICS_KEY = 'office-ai-hub-analytics-v1';
 const SUBMISSIONS_KEY = 'office-ai-hub-submissions-v1';
+const RECENTLY_USED_KEY = 'office-ai-hub-recent-v1';
+const MAX_RECENT = 10;
 
 export interface UseCaseStats {
   views: number;
@@ -83,6 +85,18 @@ function trackRemoteEvent(useCaseId: string, event: keyof typeof EVENT_TYPE_MAP)
   }
 }
 
+export function getRecentlyUsed(): string[] {
+  const list = readJson<string[]>(RECENTLY_USED_KEY, []);
+  return Array.isArray(list) ? list.filter((id) => typeof id === 'string') : [];
+}
+
+function recordRecentlyUsed(useCaseId: string) {
+  if (typeof window === 'undefined' || !useCaseId) return;
+  const current = getRecentlyUsed().filter((id) => id !== useCaseId);
+  const next = [useCaseId, ...current].slice(0, MAX_RECENT);
+  localStorage.setItem(RECENTLY_USED_KEY, JSON.stringify(next));
+}
+
 export function trackUseCaseEvent(useCaseId: string, event: 'views' | 'copies' | 'exports') {
   if (typeof window === 'undefined' || !useCaseId) return;
   const map = getAnalytics();
@@ -92,6 +106,7 @@ export function trackUseCaseEvent(useCaseId: string, event: 'views' | 'copies' |
     [event]: current[event] + 1,
   };
   localStorage.setItem(ANALYTICS_KEY, JSON.stringify(map));
+  recordRecentlyUsed(useCaseId);
   trackRemoteEvent(useCaseId, event);
 }
 

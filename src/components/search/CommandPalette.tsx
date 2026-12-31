@@ -4,7 +4,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, Locale } from '@/i18n/routing';
 import { getLocalizedCategories, getLocalizedUseCases } from '@/data/getLocalizedData';
-import { Search, X, ArrowRight, Sparkles } from 'lucide-react';
+import { getRecentlyUsed } from '@/lib/storage/analyticsStore';
+import { Search, X, ArrowRight, Sparkles, Clock } from 'lucide-react';
 
 export const OPEN_COMMAND_PALETTE_EVENT = 'office-ai-hub:open-command-palette';
 
@@ -12,6 +13,7 @@ export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [recentIds, setRecentIds] = useState<string[]>([]);
   const locale = useLocale();
   const router = useRouter();
   const t = useTranslations('CommandPalette');
@@ -27,7 +29,17 @@ export function CommandPalette() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return useCases.slice(0, 8);
+    if (!q) {
+      if (recentIds.length > 0) {
+        const recentSet = new Set(recentIds);
+        const recentItems = recentIds
+          .map((id) => useCases.find((uc) => uc.id === id))
+          .filter((uc): uc is (typeof useCases)[number] => Boolean(uc));
+        const others = useCases.filter((uc) => !recentSet.has(uc.id));
+        return [...recentItems, ...others].slice(0, 8);
+      }
+      return useCases.slice(0, 8);
+    }
     return useCases
       .filter(
         (uc) =>
@@ -39,7 +51,13 @@ export function CommandPalette() {
           uc.tags.some((tag) => tag.toLowerCase().includes(q))
       )
       .slice(0, 10);
-  }, [query, useCases, categoryNameBySlug]);
+  }, [query, useCases, categoryNameBySlug, recentIds]);
+
+  useEffect(() => {
+    if (open) {
+      setRecentIds(getRecentlyUsed());
+    }
+  }, [open]);
 
   useEffect(() => {
     setSelectedIndex(0);
@@ -124,6 +142,7 @@ export function CommandPalette() {
           ) : (
             filtered.map((item, idx) => {
               const isSelected = idx === selectedIndex;
+              const isRecent = !query.trim() && recentIds.includes(item.id);
               return (
                 <button
                   key={item.id}
@@ -137,7 +156,11 @@ export function CommandPalette() {
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-emerald-500 shrink-0" />
+                      {isRecent ? (
+                        <Clock className="w-4 h-4 text-amber-500 shrink-0" />
+                      ) : (
+                        <Sparkles className="w-4 h-4 text-emerald-500 shrink-0" />
+                      )}
                       <span className="font-semibold text-sm truncate">{item.title}</span>
                     </div>
                     <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5 pl-6">

@@ -6,6 +6,7 @@ import { Link, Locale } from '@/i18n/routing';
 import { useBookmarks } from '@/lib/storage/bookmarkStore';
 import { getLocalizedUseCases } from '@/data/getLocalizedData';
 import { SolutionCard } from '@/components/solutions/SolutionCard';
+import { AiStreakCard } from '@/components/library/AiStreakCard';
 import { copyToClipboard } from '@/lib/utils';
 import {
   Bookmark,
@@ -14,6 +15,7 @@ import {
   Copy,
   Check,
   Sparkles,
+  Download,
 } from 'lucide-react';
 
 export default function LibraryPage() {
@@ -56,6 +58,42 @@ export default function LibraryPage() {
     }
   };
 
+  const handleDownloadFile = (format: 'md' | 'json') => {
+    if (savedCases.length === 0) return;
+    const content =
+      format === 'json'
+        ? JSON.stringify(
+            savedCases.map((c) => ({
+              id: c.id,
+              title: c.title,
+              tool: c.targetTool,
+              category: c.categorySlug,
+              tags: c.tags,
+              prompt: c.promptTemplate.templateText,
+            })),
+            null,
+            2
+          )
+        : savedCases
+            .map(
+              (c, idx) =>
+                `## ${idx + 1}. ${c.title}\n\n- **Tool:** ${c.targetTool}\n- **Tags:** ${c.tags.join(', ')}\n\n\`\`\`text\n${c.promptTemplate.templateText}\n\`\`\`\n`
+            )
+            .join('\n---\n\n');
+
+    const mime =
+      format === 'json'
+        ? 'application/json;charset=utf-8'
+        : 'text/markdown;charset=utf-8';
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `office-ai-hub-prompts.${format}`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const handleClearAll = () => {
     if (confirm(t('clearConfirm'))) {
       savedCases.forEach((c) => toggle(c.id));
@@ -71,10 +109,10 @@ export default function LibraryPage() {
             <Bookmark className="w-4 h-4 fill-emerald-600 text-emerald-600" />
             {t('eyebrow')}
           </div>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
             {t('title')}
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
             {t('subtitle')}
           </p>
         </div>
@@ -101,6 +139,24 @@ export default function LibraryPage() {
             </button>
 
             <button
+              type="button"
+              onClick={() => handleDownloadFile('md')}
+              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition-all"
+              title="Download Markdown"
+            >
+              <Download className="w-3.5 h-3.5 text-slate-400" /> .MD
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleDownloadFile('json')}
+              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition-all"
+              title="Download JSON"
+            >
+              <Download className="w-3.5 h-3.5 text-slate-400" /> .JSON
+            </button>
+
+            <button
               onClick={handleClearAll}
               className="p-2 text-slate-400 hover:text-rose-600 rounded-xl hover:bg-rose-50 transition-colors"
               title={t('clearAllTitle')}
@@ -110,6 +166,8 @@ export default function LibraryPage() {
           </div>
         )}
       </div>
+
+      <AiStreakCard />
 
       {/* Main Content */}
       {!isLoaded ? (

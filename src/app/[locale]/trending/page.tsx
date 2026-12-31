@@ -2,10 +2,8 @@ import React from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Flame, Sparkles } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
-import {
-  TrendingPromptCard,
-  TrendingPromptItem,
-} from '@/components/trending/TrendingPromptCard';
+import { TrendingPromptItem } from '@/components/trending/TrendingPromptCard';
+import { TrendingFeed } from '@/components/trending/TrendingFeed';
 import { Locale } from '@/i18n/routing';
 
 export const revalidate = 300; // ISR: refresh tu Supabase moi 5 phut
@@ -41,26 +39,22 @@ export default async function TrendingPage({ params }: Props) {
           <Flame className="w-4 h-4 fill-rose-500" />
           {t('eyebrow')}
         </div>
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
           {t('title')}
         </h1>
-        <p className="text-sm text-slate-600 mt-1 max-w-2xl">{t('subtitle')}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-2xl">{t('subtitle')}</p>
       </div>
 
       {items.length === 0 ? (
-        <div className="p-12 sm:p-16 text-center bg-white rounded-3xl border border-slate-200/80 space-y-4 max-w-2xl mx-auto">
-          <div className="w-16 h-16 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center mx-auto">
+        <div className="p-12 sm:p-16 text-center bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 space-y-4 max-w-2xl mx-auto">
+          <div className="w-16 h-16 rounded-2xl bg-rose-50 dark:bg-rose-950/60 text-rose-500 flex items-center justify-center mx-auto">
             <Sparkles className="w-8 h-8" />
           </div>
-          <h3 className="font-extrabold text-xl text-slate-900">{t('emptyTitle')}</h3>
-          <p className="text-xs sm:text-sm text-slate-600">{t('emptyDesc')}</p>
+          <h3 className="font-extrabold text-xl text-slate-900 dark:text-slate-100">{t('emptyTitle')}</h3>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">{t('emptyDesc')}</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {items.map((item) => (
-            <TrendingPromptCard key={item.id} item={item} />
-          ))}
-        </div>
+        <TrendingFeed items={items} />
       )}
     </div>
   );
