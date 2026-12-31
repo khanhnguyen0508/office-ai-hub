@@ -63,22 +63,22 @@ export function TrendingFeed({ items }: { items: TrendingPromptItem[] }) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-3">
+      <div className="bg-white dark:bg-slate-800/80 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-4 space-y-3">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('searchPlaceholder')}
-              className="w-full pl-9 pr-8 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+              className="w-full pl-9 pr-8 py-2 text-sm bg-slate-50 dark:bg-slate-900/70 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -88,7 +88,7 @@ export function TrendingFeed({ items }: { items: TrendingPromptItem[] }) {
           <select
             value={selectedTool}
             onChange={(e) => setSelectedTool(e.target.value)}
-            className="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+            className="px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900/70 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
           >
             <option value="all">{t('allTools')}</option>
             {tools.map((tool) => (
@@ -102,7 +102,7 @@ export function TrendingFeed({ items }: { items: TrendingPromptItem[] }) {
             type="button"
             onClick={handleRandomPick}
             disabled={filtered.length === 0}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 disabled:opacity-50 text-rose-600 border border-rose-200 text-sm font-semibold transition-all shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 disabled:opacity-50 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 text-sm font-semibold transition-all shrink-0"
           >
             <Dices className="w-4 h-4" />
             {t('randomPick')}
@@ -121,7 +121,7 @@ export function TrendingFeed({ items }: { items: TrendingPromptItem[] }) {
                   className={`text-xs px-2.5 py-1 rounded-full border transition-all ${
                     active
                       ? 'bg-emerald-500 text-white border-emerald-500'
-                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-emerald-300'
+                      : 'bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-300 dark:hover:border-emerald-500'
                   }`}
                 >
                   #{tag}
@@ -133,7 +133,7 @@ export function TrendingFeed({ items }: { items: TrendingPromptItem[] }) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="p-10 text-center bg-white rounded-2xl border border-slate-200/80 text-sm text-slate-600">
+        <div className="p-10 text-center bg-white dark:bg-slate-800/80 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 text-sm text-slate-600 dark:text-slate-300">
           {t('noMatch')}
         </div>
       ) : (
